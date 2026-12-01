@@ -157,14 +157,34 @@ p{margin:0}
   .nav-box{margin-left:0;padding:0 6px}
 }
 
-/* HERO */
+/* INTRO — Hero-Film, läuft einmal pro Sitzung */
+.intro{position:relative;height:100vh;height:100dvh;min-height:540px;background:#070b16;overflow:hidden;color:var(--on-night)}
+.intro-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;opacity:0}
+.intro.ready .intro-v{opacity:1}
+.intro-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,9,18,.42),rgba(6,9,18,0) 36%),linear-gradient(0deg,rgba(6,9,18,.62),rgba(6,9,18,.2) 26%,rgba(6,9,18,0) 44%)}
+.intro-ui{position:absolute;inset:0;display:grid;justify-items:start;align-content:end;gap:26px;padding:0 var(--gr) calc(11vh + env(safe-area-inset-bottom,0px)) var(--gl);pointer-events:none}
+.intro-ui>*{pointer-events:auto}
+.intro-logo{width:min(400px,60vw);height:auto;aspect-ratio:722/162;color:#fff;--logo-red:#D21135;filter:drop-shadow(0 10px 34px rgba(0,0,0,.4));opacity:0;transform:translateY(18px)}
+.intro-btn{opacity:0}
+.intro-cue{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;opacity:0;transition:border-color .3s}
+.intro-cue:hover{border-color:#fff}
+.intro-cue span{position:absolute;left:50%;top:8px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cueDot 1.9s var(--ease) infinite}
+@keyframes cueDot{0%{transform:translateY(0);opacity:1}65%{transform:translateY(15px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@media (max-width:860px){
+  .intro-v{object-position:56% 60%}
+  .intro-ui{justify-items:center;padding-bottom:calc(14vh + env(safe-area-inset-bottom,0px));gap:22px}
+  .intro-logo{width:min(300px,72vw)}
+}
+@media (prefers-reduced-motion:reduce){.intro-cue span{animation:none}}
+
+/* AUFBAU — Scroll-Sequenz (ehemals Hero) */
 .hero{position:relative;height:460vh;background:var(--night)}
 .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;color:var(--on-night)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,10,14,.42),rgba(8,10,14,0) 46%),linear-gradient(0deg,rgba(8,10,14,.35),rgba(8,10,14,0) 30%)}
 .hero-ui{position:absolute;inset:0;pointer-events:none}
 .hero-ui>*{pointer-events:auto}
-.hero-copy{position:absolute;left:var(--gl);bottom:clamp(24px,5vh,56px);width:min(560px,calc(100% - var(--gl) - var(--gr)));padding:30px 32px 32px;border-radius:2rem;display:grid;gap:18px}
+.hero-copy{position:absolute;left:var(--gl);bottom:clamp(24px,5vh,56px);width:min(520px,calc(100% - var(--gl) - var(--gr)));padding:30px 32px 32px;border-radius:2rem;display:grid;gap:18px}
 .hero-copy .lead{color:var(--on-night-2);font-size:1.06rem}
 .hero-copy .eyebrow{background:rgba(255,255,255,.1);color:var(--on-night-2)}
 .hero-side{position:absolute;right:var(--gr);bottom:clamp(24px,5vh,56px);display:grid;gap:10px;justify-items:end}
@@ -633,7 +653,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
 
 <header class="nav" id="nav" data-tone="dark">
   <div class="pill">
-    <a class="brand" href="#system" aria-label="LOTTERS, zum Seitenanfang">
+    <a class="brand" href="#start" aria-label="LOTTERS, zum Seitenanfang">
       <svg class="logo" viewBox="4 0 722 162" aria-hidden="true"><use href="#lotters-wm"/></svg>
     </a>
     <nav class="nav-links" aria-label="Hauptnavigation">
@@ -659,7 +679,21 @@ html.is-loading,html.is-loading body{overflow:hidden}
 
 <main id="inhalt">
 
-<section class="hero" id="system" data-nav="dark" aria-labelledby="h1">
+<section class="intro" id="start" data-nav="dark" aria-labelledby="h1">
+  <video class="intro-v" id="introV" muted playsinline preload="auto" poster="img/intro/poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+    <source src="img/intro/intro.webm" type="video/webm">
+    <source src="img/intro/intro.mp4" type="video/mp4">
+  </video>
+  <div class="intro-shade"></div>
+  <div class="intro-ui">
+    <h1 class="sr" id="h1">LOTTERS Terrassensysteme – patentiertes Aluminium-Bodensystem mit Wasserableitung für WPC-Dielen und Feinsteinzeug</h1>
+    <svg class="intro-logo" viewBox="4 0 722 162" role="img" aria-label="LOTTERS"><use href="#lotters-wm"/></svg>
+    <a class="btn btn-light intro-btn" href="#planen">Terrasse planen<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+  <a class="intro-cue" href="#system" aria-label="Weiter zum Aufbau des Systems"><span></span></a>
+</section>
+
+<section class="hero" id="system" data-nav="dark" aria-labelledby="hAufbau">
   <div class="stage">
     <canvas id="hero3d" aria-hidden="true"></canvas>
     <div class="stage-shade"></div>
@@ -671,14 +705,12 @@ html.is-loading,html.is-loading body{overflow:hidden}
     </div>
     <div class="hero-ui">
       <div class="hero-copy glass-d" id="heroCopy">
-        <span class="eyebrow"><i></i>Patentiertes Alu-Terrassensystem</span>
-        <h1 class="h1" id="h1"><span class="ln"><span>Ein System.</span></span><span class="ln"><span>Für Generationen.</span></span></h1>
-        <p class="lead">Unter jeder LOTTERS-Terrasse liegt ein Aluminium-Profil, das Regenwasser ableitet und jede Schraube versteckt. Darauf wählen Sie WPC-Dielen oder Feinsteinzeug und planen Ihre Fläche hier bis zur Stückliste.</p>
-        <div><a class="btn btn-light" href="#planen">Terrasse planen<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+        <span class="eyebrow"><i></i>Der Aufbau</span>
+        <h2 class="h1" id="hAufbau"><span class="ln"><span>Ein System.</span></span><span class="ln"><span>Für Generationen.</span></span></h2>
+        <p class="lead">Unter jeder LOTTERS-Terrasse liegt ein Aluminium-Profil, das Regenwasser ableitet und jede Schraube versteckt. Darauf wählen Sie WPC-Dielen oder Feinsteinzeug.</p>
       </div>
       <div class="hero-side" id="heroSide">
         <div class="cue glass-d" id="cue" aria-hidden="true"><i></i>Scrollen und den Aufbau sehen</div>
-        <div class="live glass-d" title="Die Szene zeigt das aktuelle Tageslicht in Stockach"><span class="dot"></span><span id="liveTxt">Stockach</span></div>
         <div class="switch glass-d" role="group" aria-label="Belag in der Szene wechseln" id="heroSwitch"></div>
       </div>
       <div class="rail glass-d" id="rail" aria-hidden="true"><div><span>Oberfläche</span><b></b></div><div><span>Profil</span><b></b></div><div><span>Unterbau</span><b></b></div><div><span>Fertig</span><b></b></div></div>
@@ -981,13 +1013,15 @@ html.is-loading,html.is-loading body{overflow:hidden}
   var pre = document.getElementById('pre'); if (!pre || !window.gsap) { done(); return; }
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var num = document.getElementById('preNum'), bar = document.getElementById('preBar');
-  var W = { fonts: .2, page: .25, scene: .55 }, got = { fonts: 0, page: 0, scene: 0 };
+  var W = { fonts: .15, page: .2, scene: .3, intro: .35 }, got = { fonts: 0, page: 0, scene: 0, intro: 0 };
   var t0 = performance.now(), MIN = RM ? 300 : 2200, shown = 0, exiting = false;
-  function target() { var t = 0; for (var k in W) t += got[k] * W[k]; return t; }
+  function target() { var t = 0; for (var k in W) t += got[k] * W[k]; return t > .999 ? 1 : t; }
   window.__lp = { done: function (k) { got[k] = 1; } };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { got.fonts = 1; });
   if (document.readyState === 'complete') got.page = 1; else addEventListener('load', function () { got.page = 1; });
-  setTimeout(function () { got.fonts = got.page = got.scene = 1; }, 7000);
+  setTimeout(function () { got.fonts = got.page = got.scene = got.intro = 1; }, 7000);
+  var iv = document.getElementById('introV');
+  if (!iv || iv.readyState >= 4) got.intro = 1; else { iv.addEventListener('canplaythrough', function () { got.intro = 1; }, { once: true }); iv.addEventListener('error', function () { got.intro = 1; }, { once: true }); }
   function tick() {
     var el = performance.now() - t0, tg = target(), creep = Math.min(tg + .22, .9, el / 2600), goal = tg >= 1 ? 1 : Math.max(tg * .96, creep);
     shown += (goal - shown) * (tg >= 1 ? .14 : .06);
@@ -999,17 +1033,19 @@ html.is-loading,html.is-loading body{overflow:hidden}
   gsap.ticker.add(tick);
   function exit() {
     exiting = true; gsap.ticker.remove(tick);
-    if (RM) { gsap.to(pre, { autoAlpha: 0, duration: .3, onComplete: cleanup }); done(); return; }
+    if (RM) { gsap.to(pre, { autoAlpha: 0, duration: .3, onComplete: cleanup }); done(); open(); return; }
     gsap.timeline({ onComplete: cleanup })
       .to('.pre-logo', { clipPath: 'inset(0 0 0 100%)', duration: .6, ease: 'power3.in' }, 0)
       .to('.pre-deck .pl', { scaleX: 0, transformOrigin: '100% 50%', duration: .55, stagger: .04, ease: 'power3.in' }, .05)
       .to('.pre-deck .pf,.pre-deck .ft', { opacity: 0, duration: .35 }, .3)
       .to('.pre-foot', { opacity: 0, duration: .3 }, .2)
       .add(done, .55)
+      .add(open, .78)
       .to(pre, { clipPath: 'inset(0% 0% 100% 0% round 0px 0px 56px 56px)', duration: 1.15, ease: 'expo.inOut' }, .5);
   }
   function cleanup() { pre.remove(); }
   function done() { document.documentElement.classList.remove('is-loading'); window.__lpReady = true; dispatchEvent(new Event('lotters:ready')); }
+  function open() { window.__lpOpen = true; dispatchEvent(new Event('lotters:open')); }
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -1620,24 +1656,42 @@ const hero = Scene25($('#hero3d'), {
     }
   }
 });
-function setLiveLabel() { const { h, m } = berlinNow(); $('#liveTxt').textContent = `Live · Stockach ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} · ${isEvening() ? 'Abendstimmung' : 'Tageslicht'}`; }
+function setLiveLabel() { const el = $('#liveTxt'); if (!el) return; const { h, m } = berlinNow(); el.textContent = `Live · Stockach ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} · ${isEvening() ? 'Abendstimmung' : 'Tageslicht'}`; }
 setLiveLabel();
 setInterval(() => { setLiveLabel(); if (heroState.s < .01 || heroState.s > 3.99) hero.show(heroKey(), 2.4); }, 60000);
 let heroIntro;
 if (RM) heroIntro = gsap.timeline();
 else {
   hero.st.zoom = HERO_Z() * 1.12; hero.st.dim = .35;
-  heroIntro = gsap.timeline({ paused: true })
+  heroIntro = gsap.timeline({ paused: true, scrollTrigger: { trigger: '#system', start: 'top 60%', once: true, onEnter: () => heroIntro.play() } })
     .to(hero.st, { zoom: HERO_Z(), duration: 3.2, ease: 'expo.out' }, 0)
     .to(hero.st, { dim: 1, duration: 1.6, ease: 'power2.out' }, 0)
     .from('#heroCopy', { y: 36, opacity: 0, duration: 1.5, ease: 'expo.out' }, .25)
-    .from('#h1 .ln>span', { yPercent: 112, duration: 1.35, ease: 'expo.out', stagger: .11 }, .4)
-    .from('#heroCopy>.eyebrow,#heroCopy>.lead,#heroCopy>div', { y: 18, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .09 }, .7)
-    .from('#heroSide .live,#heroSide .switch', { y: 20, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .1 }, .85)
+    .from('#hAufbau .ln>span', { yPercent: 112, duration: 1.35, ease: 'expo.out', stagger: .11 }, .4)
+    .from('#heroCopy>.eyebrow,#heroCopy>.lead', { y: 18, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .09 }, .7)
+    .from('#heroSide .switch', { y: 20, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .1 }, .85)
     .from('#cue', { y: 20, opacity: 0, duration: 1.2, ease: 'expo.out' }, 1.15);
 }
-const playIntro = () => { heroIntro.play(); ScrollTrigger.refresh(); };
-if (window.__lpReady || !window.__lp) playIntro(); else addEventListener('lotters:ready', playIntro, { once: true });
+/* ---------------- INTRO-FILM ---------------- */
+const introEl = $('#start'), introV = $('#introV');
+const introSeen = (() => { try { return sessionStorage.getItem('lotters-intro') === '1'; } catch { return false; } })();
+const introTL = gsap.timeline({ paused: true })
+  .to('.intro-logo', { opacity: 1, y: 0, duration: 1.5, ease: 'expo.out' }, 0)
+  .fromTo('.intro-btn', { y: 14 }, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out' }, .4)
+  .to('.intro-cue', { opacity: 1, duration: .9 }, 1.0);
+function introStatic() { introEl.classList.add('ready'); introTL.progress(1); }
+function startIntro() {
+  ScrollTrigger.refresh();
+  if (RM || introSeen || typeof introV.play !== 'function') { introStatic(); return; }
+  let shown = false;
+  const reveal = () => { if (shown) return; shown = true; introTL.play(); try { sessionStorage.setItem('lotters-intro', '1'); } catch {} };
+  introV.addEventListener('playing', () => introEl.classList.add('ready'), { once: true });
+  introV.addEventListener('timeupdate', function onT() { if (introV.currentTime >= 3.5) { introV.removeEventListener('timeupdate', onT); reveal(); } });
+  introV.addEventListener('ended', reveal, { once: true });
+  setTimeout(reveal, 7500);
+  const p = introV.play(); if (p && p.catch) p.catch(introStatic);
+}
+if (window.__lpOpen || !window.__lp) startIntro(); else addEventListener('lotters:open', startIntro, { once: true });
 hero.set(heroKey()).then(() => {
   requestAnimationFrame(() => requestAnimationFrame(() => window.__lp && window.__lp.done('scene')));
   hero.preload(['xr_0', 'xr_1', 'xr_2', ...['wl', 'sh', 'sb'].map(heroKey)]); setTimeout(preloadFrames, 600);

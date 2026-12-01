@@ -297,20 +297,22 @@ p{margin:0}
 .mat-sw button{width:36px;height:36px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .4s var(--ease),box-shadow .3s}
 .mat-sw button[aria-checked="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
 .mat-sw button:active{transform:scale(.94)}
-.sect-svg{width:100%;height:auto;margin-top:6px;color:var(--ink)}
-.sect-svg .wf{stroke:#3F8FC9;stroke-dasharray:5 7;animation:wflow 1.6s linear infinite}
-.sect-svg .wd{fill:#3F8FC9;animation:wdrop 2.4s cubic-bezier(.5,0,.8,.4) infinite}
-.sect-svg .wd.d2{animation-delay:.8s}.sect-svg .wd.d3{animation-delay:1.6s}
-@keyframes wflow{to{stroke-dashoffset:-24}}
-@keyframes wdrop{0%{transform:translateY(-14px);opacity:0}20%{opacity:1}70%{transform:translateY(30px);opacity:1}85%,100%{transform:translateY(40px);opacity:0}}
+/* 3D-Clips in den Bento-Karten: einmal abspielen, Endbild bleibt stehen */
+.clip-card{display:grid;grid-template-rows:auto 1fr;height:100%}
+.clip{position:relative;aspect-ratio:16/9;background:#1a1b1e;overflow:hidden;cursor:pointer;isolation:isolate}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.clip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,17,0) 70%,rgba(14,15,17,.28));pointer-events:none}
+.clip .replay{position:absolute;right:14px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:999px;font-size:12px;font-weight:550;color:#fff;background:rgba(20,21,23,.46);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
+.clip .replay svg{width:12px;height:12px}
+.clip.ended .replay{opacity:1;transform:none}
+.clip .replay:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.clip-card .b-pad{padding-top:22px}
 .mat-spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0 0;font-size:13.5px}
 .mat-spec dt{color:var(--ink-3);font-family:"Azeret Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.02em;text-transform:uppercase;padding-top:2px}
 .mat-spec dd{margin:0;color:var(--ink);font-weight:520}
 .zero{display:flex;align-items:flex-end;gap:16px;margin-top:4px}
 .zero b{font-size:clamp(4.6rem,8vw,6.6rem);line-height:.8;letter-spacing:-.06em;font-weight:650;font-variant-numeric:tabular-nums}
 .zero span{font-size:14px;color:var(--ink-2);max-width:16ch;padding-bottom:6px}
-.zero-strip{height:34px;border-radius:8px;margin-top:8px;background:repeating-linear-gradient(180deg,#56595E 0 10px,#2E3034 10px 11px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);opacity:.92;position:relative;overflow:hidden}
-.zero-strip i{position:absolute;inset:0;opacity:0;background:radial-gradient(circle,#D4D7DB 0 1.5px,rgba(0,0,0,.5) 1.6px 2.6px,rgba(0,0,0,0) 2.8px) 12px 0/46px 11px}
 .feel-pair{margin-top:clamp(48px,6vw,96px);display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,3.2vw,56px);align-items:end}
 .fp-side{list-style:none;margin:0;padding:0;display:grid;gap:28px}
 .fp-side li{display:grid;gap:6px;padding-top:18px;border-top:1px solid var(--line)}
@@ -322,9 +324,8 @@ p{margin:0}
 .feel-pair .fp-tag{position:absolute;left:16px;bottom:16px;padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:550;color:#fff;background:rgba(20,21,23,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 @media (max-width:860px){.feel-pair{grid-template-columns:1fr}.feel-pair .fp{height:clamp(240px,46vh,420px)}}
 .opt-l{font-weight:400;color:var(--ink-3)}
-.grounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
-.grounds div{display:grid;gap:8px;justify-items:start;font-size:14px;font-weight:550}
-.grounds svg{width:44px;height:44px;color:var(--ink)}
+.grounds{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.grounds span{font-size:12.5px;font-weight:550;color:var(--ink-2);padding:6px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
 .cable{position:relative;height:90px;margin-top:4px}
 .cable svg{width:100%;height:100%}
 .cable .led{animation:led 3.2s ease-in-out infinite}
@@ -752,39 +753,36 @@ html.is-loading,html.is-loading body{overflow:hidden}
         </div>
       </div></article>
 
-      <article class="bezel b-b"><div class="core b-pad">
-        <h3 class="h3">Das Herzstück: patentierte Wasserableitung</h3>
-        <p>Das Profil arbeitet mit Nut und Feder. Regen läuft durch die Fuge in zwei Rinnen und wird abgeleitet, statt unter dem Belag zu stehen.</p>
-        <svg class="sect-svg" viewBox="0 0 420 178" fill="none" stroke="currentColor" stroke-width="1.2" role="img" aria-label="Schnitt durch das LOTTERS-Profil: zwei Dielen, dazwischen die Feder des Profils, darunter zwei Rinnen, in denen Regenwasser abläuft. Darunter das Alu-Rechteckrohr.">
-          <g font-family="Azeret Mono, ui-monospace, monospace" font-size="9.5" fill="currentColor" stroke="none" opacity=".6"><text x="34" y="32">DIELE / PLATTE</text><text x="226" y="22">NUT + FEDER</text><text x="300" y="104">RINNE</text><text x="20" y="104">LOTTERS-PROFIL</text><text x="286" y="160">ALU-ROHR</text></g>
-          <rect x="22" y="40" width="182" height="24" rx="2.5"/>
-          <rect x="216" y="40" width="182" height="24" rx="2.5"/>
-          <path d="M210 120V40" stroke-width="3.2"/>
-          <path d="M122 120h176" stroke-width="2.4"/>
-          <path d="M130 120V66M290 120V66"/>
-          <path d="M146 66v38a6 6 0 0 0 6 6h44M274 66v38a6 6 0 0 1-6 6h-44" stroke-width="1.4"/>
-          <path class="wf" d="M154 106h44M222 106h44" stroke-width="3" stroke-linecap="round"/>
-          <circle class="wd" cx="210" cy="28" r="2.6"/><circle class="wd d2" cx="210" cy="28" r="2.2"/><circle class="wd d3" cx="210" cy="28" r="2.4"/>
-          <rect x="166" y="122" width="88" height="30" rx="2"/>
-          <path d="M8 160h138" stroke-dasharray="3 4" opacity=".5"/>
-        </svg>
-      </div></article>
-
-      <article class="bezel b-c"><div class="core b-pad">
-        <h3 class="h3">Dauerhaft eben, jeder Untergrund</h3>
-        <p>Höhenverstellbare Stellfüße gleichen Unebenheiten aus. Auch bei Gefälle oder Setzungen bleibt die Fläche plan.</p>
-        <div class="grounds">
-          <div><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 18h36"/><path d="M9 18l2-5M15 18l1-6M21 18l2-4M28 18l1-5M34 18l2-4"/><path d="M4 26h36M4 34h36" opacity=".5"/><circle cx="12" cy="30" r="1"/><circle cx="26" cy="29" r="1"/><circle cx="33" cy="38" r="1"/></svg>Erdreich</div>
-          <div><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 16h36v14H4z"/><path d="M14 16v14M26 16v14" opacity=".5"/><path d="M4 36h36" opacity=".5"/></svg>Beton, Pflaster</div>
-          <div><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 16h32v22H6z"/><path d="M4 16h36"/><path d="M4 13h36" stroke-width="2"/><path d="M14 24h6v6h-6zM24 24h6v6h-6z" opacity=".6"/></svg>Flachdach</div>
+      <article class="bezel b-b"><div class="core clip-card">
+        <div class="clip" data-clip tabindex="0" role="img" aria-label="Animation: Regentropfen laufen durch die Fuge zwischen zwei Dielen in die Rinne des LOTTERS-Profils, dann zieht die Kamera zurück auf die Terrassenkante.">
+          <video muted playsinline preload="metadata" poster="img/clips/profil-poster.webp" src="img/clips/profil.mp4" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+          <span class="replay" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 6a4 4 0 1 1-1.2-2.9"/><path d="M9 1v2.5H6.5"/></svg>Noch einmal</span>
+        </div>
+        <div class="b-pad">
+          <h3 class="h3">Das Herzstück: patentierte Wasserableitung</h3>
+          <p>Das Profil arbeitet mit Nut und Feder. Regen läuft durch die Fuge in zwei Rinnen und wird abgeleitet, statt unter dem Belag zu stehen.</p>
         </div>
       </div></article>
 
-      <article class="bezel b-d"><div class="core b-pad">
-        <h3 class="h3">Ruhiges Trittgefühl, keine Schrauben</h3>
-        <p>Die verdeckte Klemmtechnik sorgt für ein geschlossenes Fugenbild. Ohne Schraubenköpfe und ohne das typische Klappern.</p>
-        <div class="zero"><b>0</b><span>sichtbare Schraubenköpfe auf der Fläche</span></div>
-        <div class="zero-strip" aria-hidden="true"><i></i></div>
+      <article class="bezel b-c"><div class="core clip-card">
+        <div class="clip" data-clip tabindex="0" role="img" aria-label="Animation: ein höhenverstellbarer Stellfuß unter der Terrassenkante, der Untergrund wechselt von Flachdach über Betonplatte zu Kies, dann zieht die Kamera zurück auf die Terrasse.">
+          <video muted playsinline preload="metadata" poster="img/clips/fuss-poster.webp" src="img/clips/fuss.mp4" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+          <span class="replay" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 6a4 4 0 1 1-1.2-2.9"/><path d="M9 1v2.5H6.5"/></svg>Noch einmal</span>
+        </div>
+        <div class="b-pad">
+          <h3 class="h3">Dauerhaft eben, jeder Untergrund</h3>
+          <p>Höhenverstellbare Stellfüße gleichen Unebenheiten aus. Auch bei Gefälle oder Setzungen bleibt die Fläche plan.</p>
+          <div class="grounds"><span>Flachdach</span><span>Beton, Pflaster</span><span>Erdreich, Kies</span></div>
+        </div>
+      </div></article>
+
+      <article class="bezel b-d"><div class="core clip-card">
+        <!-- CLIP 3 „Klemmtechnik“ folgt, sobald gerendert -->
+        <div class="b-pad">
+          <h3 class="h3">Ruhiges Trittgefühl, keine Schrauben</h3>
+          <p>Die verdeckte Klemmtechnik sorgt für ein geschlossenes Fugenbild. Ohne Schraubenköpfe und ohne das typische Klappern.</p>
+          <div class="zero"><b>0</b><span>sichtbare Schraubenköpfe auf der Fläche</span></div>
+        </div>
       </div></article>
 
       <article class="bezel b-e"><div class="core photo-card">
@@ -2063,12 +2061,11 @@ if (!RM) {
     gsap.to('.smp', { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: { each: .055, grid: [3, 3], from: 'start' }, delay: .15, clearProps: 'transform,opacity,transition' });
   } });
   gsap.from('#planen .bezel.dark', { y: 64, opacity: 0, duration: 1.4, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: '#planen .bezel.dark', start: 'top 92%', once: true } });
-  // „0 sichtbare Schraubenköpfe“: die Schrauben verschwinden, der Zähler läuft auf null
-  const zb = $('.zero b'), zs = $('.zero-strip i'), zc = { n: 48 };
+  // „0 sichtbare Schraubenköpfe“: der Zähler läuft auf null
+  const zb = $('.zero b'), zc = { n: 48 };
   ScrollTrigger.create({ trigger: '.zero', start: 'top 82%', once: true, onEnter() {
-    zb.textContent = '48'; gsap.set(zs, { opacity: 1 });
+    zb.textContent = '48';
     gsap.to(zc, { n: 0, duration: 1.9, delay: .35, ease: 'power2.inOut', onUpdate: () => { zb.textContent = Math.round(zc.n); } });
-    gsap.to(zs, { opacity: 0, duration: 1.5, delay: .7, ease: 'power2.in' });
   } });
   const sc = $('#scrub'); sc.innerHTML = sc.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
   gsap.to('#scrub .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: sc, start: 'top 82%', end: 'bottom 42%', scrub: true } });
@@ -2083,6 +2080,19 @@ if (!RM) {
   $$('#scrub').forEach(s => s.style.opacity = 1);
 }
 $$('[data-copy]').forEach(b => b.addEventListener('click', () => copyText($('#' + b.dataset.copy).textContent.trim(), 'Kopiert')));
+// 3D-Clips: einmal abspielen, sobald die Karte im Bild ist; Endbild bleibt stehen; Klick oder Enter spielt erneut
+$$('[data-clip]').forEach(box => {
+  const v = box.querySelector('video');
+  const play = () => { if (RM) return; box.classList.remove('ended'); v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => box.classList.add('ended')); };
+  v.addEventListener('ended', () => box.classList.add('ended'));
+  box.addEventListener('click', play);
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  if (RM) { box.classList.add('ended'); return; }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { io.disconnect(); play(); } }); }, { threshold: .55 });
+    io.observe(box);
+  } else play();
+});
 addEventListener('load', () => ScrollTrigger.refresh());
 </script>
 </body>

@@ -209,6 +209,7 @@ p{margin:0}
 @media (max-width:860px){
   .hero{min-height:520px}
   .stage video{object-position:30% 100%}
+  @media (orientation:portrait){.stage video{object-position:50% 50%}}
   .stage-shade{background:linear-gradient(0deg,rgba(8,10,14,.66),rgba(8,10,14,0) 58%)}
   .hero-copy{bottom:calc(20px + env(safe-area-inset-bottom,0px));padding:22px 22px 24px;gap:14px;border-radius:1.6rem;width:calc(100% - var(--gl) - var(--gr))}
   .hero-copy .lead{font-size:.98rem}
@@ -676,6 +677,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
 <section class="hero" id="system" data-nav="dark" aria-labelledby="hAufbau">
   <div class="stage">
     <video id="aufbauV" muted playsinline preload="metadata" poster="img/clips/aufbau-poster.webp" disablepictureinpicture aria-hidden="true" tabindex="-1">
+      <source src="img/clips/aufbau-portrait.mp4" media="(orientation: portrait)" type="video/mp4">
       <source src="img/clips/aufbau.mp4" type="video/mp4">
     </video>
     <div class="stage-shade"></div>
@@ -1451,6 +1453,8 @@ function setLiveLabel() { const el = $('#liveTxt'); if (!el) return; const { h, 
 setLiveLabel(); setInterval(setLiveLabel, 60000);
 const aufbau = $('#system'), aufV = $('#aufbauV'), stepsEl = $('#steps'), steps = $$('.xr-s', stepsEl), aufReplay = $('#aufbauReplay');
 const STEP_T = steps.map(e => +e.dataset.t), AUF_LEN = 5.95;
+// Hochkant-Fassung fürs Handy: eigenes Poster, Quelle wählt der Browser über das media-Attribut
+if (matchMedia('(orientation: portrait)').matches) aufV.poster = 'img/clips/aufbau-portrait-poster.webp';
 { const im = new Image(); im.onload = im.onerror = () => window.__lp && window.__lp.done('scene'); im.src = aufV.poster; }
 function setStep(t) {
   steps.forEach((el, i) => {

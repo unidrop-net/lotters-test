@@ -177,53 +177,47 @@ p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){.intro-cue span{animation:none}}
 
-/* AUFBAU — Scroll-Sequenz (ehemals Hero) */
-.hero{position:relative;height:460vh;background:var(--night)}
-.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;color:var(--on-night)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,10,14,.42),rgba(8,10,14,0) 46%),linear-gradient(0deg,rgba(8,10,14,.35),rgba(8,10,14,0) 30%)}
+/* AUFBAU — ein Film, einmal abgespielt; die vier Schritte laufen zeitgenau mit */
+.hero{position:relative;height:100vh;height:100dvh;min-height:560px;overflow:hidden;background:var(--night);color:var(--on-night)}
+.stage{position:absolute;inset:0}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;background:#101217}
+.stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,10,14,.46),rgba(8,10,14,0) 48%),linear-gradient(0deg,rgba(8,10,14,.42),rgba(8,10,14,0) 34%)}
 .hero-ui{position:absolute;inset:0;pointer-events:none}
 .hero-ui>*{pointer-events:auto}
 .hero-copy{position:absolute;left:var(--gl);bottom:clamp(24px,5vh,56px);width:min(520px,calc(100% - var(--gl) - var(--gr)));padding:30px 32px 32px;border-radius:2rem;display:grid;gap:18px}
 .hero-copy .lead{color:var(--on-night-2);font-size:1.06rem}
 .hero-copy .eyebrow{background:rgba(255,255,255,.1);color:var(--on-night-2)}
-.hero-side{position:absolute;right:var(--gr);bottom:clamp(24px,5vh,56px);display:grid;gap:10px;justify-items:end}
-.live{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 14px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.02em}
-.live .dot{width:7px;height:7px;border-radius:50%;background:#7EE08F;box-shadow:0 0 0 0 rgba(126,224,143,.55);animation:ping 2.4s var(--ease) infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(126,224,143,.5)}70%{box-shadow:0 0 0 9px rgba(126,224,143,0)}100%{box-shadow:0 0 0 0 rgba(126,224,143,0)}}
-.switch{display:flex;gap:4px;padding:6px;border-radius:999px}
-.chip{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 7px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--on-night-2);transition:background-color .35s var(--ease),color .35s;white-space:nowrap}
-.chip .sw{width:32px;height:32px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.chip:hover{color:var(--on-night)}
-.chip[aria-pressed="true"]{background:rgba(255,255,255,.14);color:var(--on-night)}
-.chip:active{transform:scale(.97)}
-.xr{position:absolute;left:var(--gl);top:50%;transform:translateY(-50%);width:min(460px,calc(100% - var(--gl) - var(--gr)));border-radius:2rem;padding:28px 30px;opacity:0;visibility:hidden;display:grid}
-.xr-s{grid-area:1/1;display:grid;align-content:start;gap:12px;opacity:0}
-.xr-s .k{font-family:var(--mono);font-size:12px;color:var(--on-night-2);letter-spacing:.04em}
-.xr-s p{font-size:clamp(1.55rem,2.4vw,2.15rem);line-height:1.12;letter-spacing:-.03em;font-weight:550}
-.xr-s small{font-size:15px;color:var(--on-night-2);line-height:1.5}
-.lbls{position:absolute;inset:0;pointer-events:none}
-.lbl{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
-/* über dem bewegten Bild kein Live-Weichzeichner: der müsste bei jedem Bild der Fahrt neu gerechnet werden */
-#xr.glass-d,#rail.glass-d,.lbl .glass-d,.lbl.glass-d{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(13,16,21,.78)}
-.lbl i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.18)}
-.lbl b.ln{position:absolute;left:0;bottom:0;width:1px;height:52px;background:linear-gradient(to top,rgba(255,255,255,.75),rgba(255,255,255,.2))}
-.lbl .tag{position:absolute;left:-14px;bottom:56px;display:grid;gap:1px;padding:9px 14px 10px;border-radius:14px;white-space:nowrap}
-.lbl.flip .tag{left:auto;right:-14px}
-.lbl .tag strong{font-size:14px;font-weight:600;letter-spacing:-.01em}
-.lbl .tag span{font-family:var(--mono);font-size:11px;color:var(--on-night-2)}
+/* Schritt-Liste rechts: der laufende Schritt wird hell, sein Balken füllt sich mit der Filmzeit */
+.steps{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);width:min(400px,calc(100% - var(--gl) - var(--gr)));display:grid;gap:4px;padding:14px;border-radius:1.6rem;opacity:0;visibility:hidden}
+.xr-s{display:grid;grid-template-columns:3px 1fr;gap:0 16px;padding:12px 14px 13px 12px;border-radius:14px;opacity:.42;transition:opacity .6s var(--ease),background-color .6s}
+.xr-s>b{grid-row:1/-1;position:relative;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;min-height:100%}
+.xr-s>b::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:50% 0;transform:scaleY(var(--p,0))}
+.xr-s .k,.xr-s p,.xr-s small{grid-column:2}
+.xr-s .k{font-family:var(--mono);font-size:11.5px;color:var(--on-night-2);letter-spacing:.04em}
+.xr-s p{font-size:16.5px;line-height:1.3;letter-spacing:-.012em;font-weight:520;margin-top:4px}
+.xr-s small{display:none;font-size:13.5px;color:var(--on-night-2);line-height:1.45;margin-top:6px}
+.xr-s.on{opacity:1;background:rgba(255,255,255,.07)}
+.xr-s.on small{display:block}
+.xr-s.done{opacity:.62}
+.xr-s.done>b::after{transform:none}
+/* über dem laufenden Bild kein Live-Weichzeichner */
+.steps.glass-d{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(13,16,21,.74)}
+.hero .replay{position:absolute;right:var(--gr);bottom:clamp(24px,5vh,56px);z-index:2;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border-radius:999px;font-size:13px;font-weight:550;color:#fff;background:rgba(20,21,23,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s,transform .55s var(--ease),visibility 0s .45s}
+.hero .replay svg{width:13px;height:13px}
+.hero.ended .replay{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .55s var(--ease)}
+.hero .replay:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:860px){
-  .hero{height:420vh}
-  .stage-shade{background:linear-gradient(0deg,rgba(8,10,14,.6),rgba(8,10,14,0) 55%)}
-  .hero-copy{bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:22px 22px 24px;gap:14px;border-radius:1.6rem}
+  .hero{min-height:520px}
+  .stage video{object-position:30% 100%}
+  .stage-shade{background:linear-gradient(0deg,rgba(8,10,14,.66),rgba(8,10,14,0) 58%)}
+  .hero-copy{bottom:calc(20px + env(safe-area-inset-bottom,0px));padding:22px 22px 24px;gap:14px;border-radius:1.6rem;width:calc(100% - var(--gl) - var(--gr))}
   .hero-copy .lead{font-size:.98rem}
-  .hero-side{left:var(--gl);right:var(--gr);bottom:calc(16px + env(safe-area-inset-bottom,0px));justify-items:stretch}
-  .live,.cue{display:none}
-  .switch{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
-  .switch::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto}
-  .xr{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:none;padding:22px}
-  .lbl .tag{padding:7px 10px}
+  /* auf dem Handy: nur der laufende Schritt, als Karte über dem Text */
+  .steps{left:var(--gl);right:var(--gr);width:auto;top:calc(env(safe-area-inset-top,0px) + 84px);bottom:auto;transform:none;padding:0;gap:0;background:none;border:0;box-shadow:none}
+  .steps .xr-s{display:none;padding:18px 20px 20px 18px;border-radius:1.4rem;background:rgba(13,16,21,.78);opacity:1}
+  .steps .xr-s.on{display:grid}
+  .xr-s p{font-size:1.35rem;line-height:1.18;letter-spacing:-.025em;font-weight:550}
+  .hero .replay{top:calc(env(safe-area-inset-top,0px) + 84px);bottom:auto}
 }
 @media (max-width:860px) and (max-height:700px){
   .hero-copy .lead{display:none}
@@ -233,21 +227,6 @@ p{margin:0}
 .ln>span{display:block}
 .sl{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em;white-space:nowrap}
 .sl>span{display:inline-block}
-.rail{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);display:grid;gap:10px;padding:16px 16px 16px 18px;border-radius:22px;opacity:0;visibility:hidden;pointer-events:none}
-.rail div{display:grid;grid-template-columns:auto 2px;gap:12px;align-items:center;justify-items:end;height:46px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:rgba(243,242,238,.55);transition:color .4s}
-.rail div.on{color:#fff}
-.rail b{position:relative;width:2px;height:100%;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
-.rail b::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:50% 0;transform:scaleY(var(--p,0))}
-.cue{display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 16px 0 14px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--on-night-2)}
-.cue i{display:block;width:1.5px;height:16px;background:currentColor;border-radius:2px;animation:cue 2.2s var(--ease) infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:scaleY(1);transform-origin:50% 0}55%{transform:scaleY(1);transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
-@media (max-width:860px){
-  .rail{left:var(--gl);right:var(--gr);top:calc(env(safe-area-inset-top,0px) + 86px);transform:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .rail div{display:block;height:auto}
-  .rail span{display:none}
-  .cue{display:none}
-  .rail b{display:block;width:100%;height:3px;background:rgba(255,255,255,.34);box-shadow:0 1px 6px rgba(0,0,0,.35)}
-  .rail b::after{transform-origin:0 50%;transform:scaleX(var(--p,0))}
 }
 
 /* SECTIONS */
@@ -696,31 +675,23 @@ html.is-loading,html.is-loading body{overflow:hidden}
 
 <section class="hero" id="system" data-nav="dark" aria-labelledby="hAufbau">
   <div class="stage">
-    <canvas id="hero3d" aria-hidden="true"></canvas>
+    <video id="aufbauV" muted playsinline preload="metadata" poster="img/clips/aufbau-poster.webp" disablepictureinpicture aria-hidden="true" tabindex="-1">
+      <source src="img/clips/aufbau.mp4" type="video/mp4">
+    </video>
     <div class="stage-shade"></div>
-    <div class="lbls" aria-hidden="true">
-      <div class="lbl" data-k="belag"><i></i><b class="ln"></b><div class="tag glass-d"><strong>Belag</strong><span>WPC · Feinsteinzeug</span></div></div>
-      <div class="lbl" data-k="profil"><i></i><b class="ln"></b><div class="tag glass-d"><strong>LOTTERS-Profil</strong><span>leitet Wasser ab</span></div></div>
-      <div class="lbl" data-k="fuss"><i></i><b class="ln"></b><div class="tag glass-d"><strong>Unterkonstruktion</strong><span>Alu-Rohr auf Stellfüßen</span></div></div>
-      <div class="lbl" data-k="grund"><i></i><b class="ln"></b><div class="tag glass-d"><strong>Untergrund</strong><span>Beton · Erdreich · Flachdach</span></div></div>
-    </div>
     <div class="hero-ui">
       <div class="hero-copy glass-d" id="heroCopy">
         <span class="eyebrow"><i></i>Der Aufbau</span>
         <h2 class="h1" id="hAufbau"><span class="ln"><span>Ein System.</span></span><span class="ln"><span>Für Generationen.</span></span></h2>
         <p class="lead">Unter jeder LOTTERS-Terrasse liegt ein Aluminium-Profil, das Regenwasser ableitet und jede Schraube versteckt. Darauf wählen Sie WPC-Dielen oder Feinsteinzeug.</p>
       </div>
-      <div class="hero-side" id="heroSide">
-        <div class="cue glass-d" id="cue" aria-hidden="true"><i></i>Scrollen und den Aufbau sehen</div>
-        <div class="switch glass-d" role="group" aria-label="Belag in der Szene wechseln" id="heroSwitch"></div>
-      </div>
-      <div class="rail glass-d" id="rail" aria-hidden="true"><div><span>Oberfläche</span><b></b></div><div><span>Profil</span><b></b></div><div><span>Unterbau</span><b></b></div><div><span>Fertig</span><b></b></div></div>
-      <div class="xr glass-d" id="xr" aria-live="polite">
-        <div class="xr-s" data-s="1"><span class="k">Unter der Oberfläche</span><p>Was trägt, sieht man später nicht. Darum zeigen wir es jetzt.</p></div>
-        <div class="xr-s" data-s="2"><span class="k">LOTTERS-Profil</span><p>Nut und Feder mit eingebauter Rinne. Regenwasser läuft ab, statt stehen zu bleiben.</p><small>Keine Staunässe, kein Algenbefall, keine Frostschäden.</small></div>
-        <div class="xr-s" data-s="3"><span class="k">Unterkonstruktion</span><p>Alu-Rechteckrohr alle 60 bis 80 cm, auf höhenverstellbaren Stellfüßen.</p><small>Auch bei Gefälle oder Setzungen bleibt die Fläche plan.</small></div>
-        <div class="xr-s" data-s="4"><span class="k">Fertig</span><p>Am Ende sieht man nur Ihre Terrasse. Keine Schraubenköpfe, kein Klappern.</p></div>
-      </div>
+      <ol class="steps glass-d" id="steps" aria-label="Die vier Schichten des Systems">
+        <li class="xr-s" data-t="0"><b aria-hidden="true"></b><span class="k">01 · Unter der Oberfläche</span><p>Was trägt, sieht man später nicht. Darum zeigen wir es jetzt.</p></li>
+        <li class="xr-s" data-t="1.45"><b aria-hidden="true"></b><span class="k">02 · LOTTERS-Profil</span><p>Nut und Feder mit eingebauter Rinne. Regenwasser läuft ab, statt stehen zu bleiben.</p><small>Keine Staunässe, kein Algenbefall, keine Frostschäden.</small></li>
+        <li class="xr-s" data-t="2.55"><b aria-hidden="true"></b><span class="k">03 · Unterkonstruktion</span><p>Alu-Rechteckrohr alle 60 bis 80 cm, auf höhenverstellbaren Stellfüßen.</p><small>Auch bei Gefälle oder Setzungen bleibt die Fläche plan.</small></li>
+        <li class="xr-s" data-t="4.5"><b aria-hidden="true"></b><span class="k">04 · Fertig</span><p>Am Ende sieht man nur Ihre Terrasse. Keine Schraubenköpfe, kein Klappern.</p></li>
+      </ol>
+      <button type="button" class="replay" id="aufbauReplay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9"/><path d="M2.5 2.5v3.3h3.3"/></svg>Noch einmal</button>
     </div>
   </div>
 </section>
@@ -1208,180 +1179,13 @@ function liveT() {
 }
 const lightName = t => LIGHT[Math.round(((t % 4) + 4) % 4) % 4].n;
 
-/* ---------------- 2.5D-Bühne: vorgerenderte Szenen (Blender/Cycles) mit Tiefenkarte ---------------- */
-const SMALL = innerWidth < 860 || !!(navigator.connection && navigator.connection.saveData);
+/* ---------------- Texturen (Konfigurator-Bild) ---------------- */
 const texL = new THREE.TextureLoader(), TEX = {};
 function loadTex(url, srgb = true) {
   return TEX[url] || (TEX[url] = new Promise(res => texL.load(url, t => {
     if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; res(t);
   }, undefined, () => res(null))));
 }
-// hero_wa_d → Kamera „hero“; xr_1 → „xr“; cfg_sh_n → „cfg“
-const camOf = key => key.split('_')[0];
-const srcOf = key => `img/r/${key}.jpg?v=4`;
-const depthOf = key => `img/r/z_${/^xr_/.test(key) ? key : camOf(key)}.jpg`;
-const shotReady = {}, shotData = {};
-function loadShot(key) {
-  return shotReady[key] || (shotReady[key] = Promise.all([loadTex(srcOf(key)), loadTex(depthOf(key), false)]).then(([t, z]) => (shotData[key] = { t, z })));
-}
-const LBL = { belag: [.58, .32], profil: [.45, .52], fuss: [.36, .68], grund: [.53, .73] };
-
-const vs25 = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
-const fs25 = `uniform sampler2D tA; uniform sampler2D tB; uniform sampler2D zA; uniform sampler2D zB;
-uniform sampler2D tF; uniform sampler2D tS; uniform sampler2D zS; uniform vec4 fc; uniform float fs; uniform float fOn; uniform float sW;
-uniform float mixF; uniform float zoom; uniform float foc; uniform float amt; uniform float dim; uniform vec2 off; uniform vec2 scl; uniform vec2 ctr; varying vec2 vUv;
-vec3 samp(sampler2D t, sampler2D z, vec2 uv){
-  float d = texture2D(z, uv).r; vec2 o = off * (d - foc) * amt;
-  d = texture2D(z, uv - o).r; o = off * (d - foc) * amt;
-  return texture2D(t, clamp(uv - o, vec2(.001), vec2(.999))).rgb;
-}
-void main(){
-  vec2 uv = (vUv - .5) * scl / zoom + ctr;
-  vec3 c;
-  if (fOn > .5) {
-    // echte Zwischenbilder: beide Nachbarbilder werden entlang des Bewegungsfelds aufeinander zu verschoben
-    vec2 q = clamp(uv, vec2(.012), vec2(.988));
-    vec2 F = (texture2D(tF, fc.xy + q * fc.zw).rg * 2. - 1.) * fs; F.y = -F.y;
-    vec3 a = texture2D(tA, clamp(uv - mixF * F, vec2(.001), vec2(.999))).rgb, b = texture2D(tB, clamp(uv + (1. - mixF) * F, vec2(.001), vec2(.999))).rgb;
-    c = mix(a, b, mixF);
-  } else { c = mix(samp(tA, zA, uv), samp(tB, zB, uv), smoothstep(0., 1., mixF)); }
-  if (sW > 0.) c = mix(c, samp(tS, zS, uv), smoothstep(0., 1., sW));
-  gl_FragColor = vec4(c * dim, 1.);
-  #include <colorspace_fragment>
-}`;
-
-// größte Verschiebung je Bildpaar der Kamerafahrt (Anteil der Bildbreite), passend zu img/r/seq/flow.png
-const FSC = [0.00127,0.0156,0.04291,0.0803,0.15383,0.22298,0.04268,0.08346,0.17483,0.23465,0.17464,0.12307,0.10666,0.07815,0.08022,0.12792,0.05681,0.15737,0.10346,0.13855,0.08739,0.0602,0.05303,0.04075,0.04912,0.04506,0.03016,0.02527,0.01223,0.00524,0.00421,0.0001,0.00022,0.00273,0.00485,0.02013,0.03636,0.03783,0.03119,0.07565,0.03923,0.03796,0.03718,0.02074,0.02916,0.02448,0.01656,0.01599,0.01712,0.01026,0.02538,0.00481,0.01169,0.00369,0.00132,0.0001,0.00042,0.00297,0.00797,0.01606,0.02281,0.02662,0.02612,0.02386,0.02182,0.02007,0.01918,0.01783,0.0173,0.02092,0.01705,0.01066,0.00446,0.00257,0.00131];
-function Scene25(canvas, opts = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const U = { tA: { value: null }, tB: { value: null }, zA: { value: null }, zB: { value: null }, tF: { value: null }, tS: { value: null }, zS: { value: null }, fc: { value: new THREE.Vector4(0, 0, .1, .125) }, fs: { value: 0 }, fOn: { value: 0 }, sW: { value: 0 }, mixF: { value: 0 }, zoom: { value: 1 }, foc: { value: opts.foc ?? .5 },
-    amt: { value: opts.amt ?? .016 }, dim: { value: 1 }, off: { value: new THREE.Vector2() }, scl: { value: new THREE.Vector2(1, 1) }, ctr: { value: new THREE.Vector2(.5, .5) } };
-  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, vertexShader: vs25, fragmentShader: fs25, depthTest: false, depthWrite: false })));
-  const st = { zoom: opts.zoom ?? 1, push: 0, dim: 1, ready: false, A: null, B: null, par: 1 };
-  const flatZ = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); flatZ.needsUpdate = true;
-  // Kamerafahrt: Bilder werden abseits des Hauptthreads dekodiert und im Voraus auf die Grafikkarte geladen,
-  // damit beim Scrollen kein Bildwechsel auf Dekodieren oder Hochladen warten muss
-  const SQ = { urls: null, blobs: [], tex: new Map(), busy: new Set(), up: [], f: 0, dir: 1, dec: 0, opt: true, last: null };
-  const W_A = SMALL ? 5 : 10, W_B = SMALL ? 2 : 4;
-  function seqDecode(i) {
-    if (SQ.tex.has(i) || SQ.busy.has(i) || !SQ.blobs[i] || SQ.dec >= 3) return;
-    SQ.busy.add(i); SQ.dec++;
-    const fin = t => { SQ.dec--; if (t) { t.colorSpace = THREE.SRGBColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; SQ.up.push([i, t]); } else SQ.busy.delete(i); seqPump(); };
-    const viaImg = () => { const im = new Image(), u = URL.createObjectURL(SQ.blobs[i]); im.src = u; (im.decode ? im.decode() : new Promise((r, j) => { im.onload = r; im.onerror = j; })).then(() => { URL.revokeObjectURL(u); fin(new THREE.Texture(im)); }, () => { URL.revokeObjectURL(u); fin(null); }); };
-    if (SQ.opt && self.createImageBitmap) createImageBitmap(SQ.blobs[i], { imageOrientation: 'flipY' }).then(bm => { const t = new THREE.Texture(bm); t.flipY = false; fin(t); }, () => { SQ.opt = false; viaImg(); });
-    else viaImg();
-  }
-  function seqPump() {
-    if (!SQ.urls) return; const n = SQ.urls.length, c = Math.round(SQ.f), lo = c - (SQ.dir > 0 ? W_B : W_A), hi = c + (SQ.dir > 0 ? W_A : W_B);
-    for (let d = 0; d <= W_A; d++) for (const i of d ? [c + d * SQ.dir, c - d * SQ.dir] : [c]) if (i >= lo && i <= hi && i >= 0 && i < n) seqDecode(i);
-    for (const [i, t] of SQ.tex) if ((i < lo - 3 || i > hi + 3) && t !== U.tA.value && t !== U.tB.value) { t.dispose(); SQ.tex.delete(i); }
-  }
-  function seqUpload() {
-    const e = SQ.up.shift(); if (!e) return; const [i, t] = e; renderer.initTexture(t); if (t.image && t.image.close) t.image.close();
-    SQ.busy.delete(i); SQ.tex.set(i, t); if (SQ.last && st.A === null) api.frameMix(...SQ.last);
-  }
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0 }, size = { w: 1, h: 1 }, IA = 1.6;
-  let fade = null;
-
-  function layout() {
-    const ca = size.w / size.h, f = typeof opts.focus === 'function' ? opts.focus() : (opts.focus || [.5, .5]);
-    const sx = ca > IA ? 1 : ca / IA, sy = ca > IA ? IA / ca : 1, z = U.zoom.value;
-    U.scl.value.set(sx, sy);
-    const hx = sx / 2 / z, hy = sy / 2 / z;
-    U.ctr.value.set(clamp(f[0], hx + .004, 1 - hx - .004), clamp(1 - f[1], hy + .004, 1 - hy - .004));
-  }
-  function resize() {
-    const r = canvas.getBoundingClientRect(); size.w = Math.max(1, r.width); size.h = Math.max(1, r.height);
-    renderer.setSize(size.w, size.h, false); layout(); dirty = true;
-  }
-  let dirty = true, visible = true, raf = 0, t0 = performance.now();
-  new ResizeObserver(resize).observe(canvas); resize();
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }, { rootMargin: '100px' }).observe(canvas);
-  // Blick folgt Maus bzw. Finger, ganz leicht verzögert
-  if (!RM) {
-    const host = opts.pointerHost || canvas;
-    host.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); ptr.tx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); ptr.ty = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1); });
-    host.addEventListener('pointerleave', () => { ptr.tx = 0; ptr.ty = 0; });
-  }
-  function setAB(a, b, f) {
-    if (a) { U.tA.value = a.t; U.zA.value = a.z; } if (b) { U.tB.value = b.t; U.zB.value = b.z; } U.mixF.value = f; dirty = true;
-  }
-  function loop(now) {
-    raf = 0; if (!visible || document.hidden) return;
-    seqUpload();
-    const t = (now - t0) / 1000, k = RM ? 1 : 1 - Math.pow(.0016, 1 / 60);
-    ptr.x += (ptr.tx - ptr.x) * k * 2.2; ptr.y += (ptr.ty - ptr.y) * k * 2.2;
-    const dx = RM ? 0 : Math.sin(t * .21) * .32 + ptr.x * .9, dy = RM ? 0 : Math.cos(t * .17) * .18 + ptr.y * .45;
-    if (fade) {
-      const p = clamp((now - fade.t) / fade.d); U.mixF.value = p;
-      if (p >= 1) { U.tA.value = U.tB.value; U.zA.value = U.zB.value; U.mixF.value = 0; st.A = fade.key; const cb = fade.cb; fade = null; cb && cb(); }
-    }
-    U.off.value.set(dx * st.par, -dy * st.par);
-    const z = st.zoom * (1 + st.push) * (RM ? 1 : 1 + Math.sin(t * .09) * .006);
-    if (Math.abs(z - U.zoom.value) > 1e-5) { U.zoom.value = z; layout(); }
-    U.dim.value = st.dim; if (st.A !== null) { U.fOn.value = 0; U.sW.value = 0; }
-    if (U.tA.value) renderer.render(scene, cam);
-    opts.afterFrame && opts.afterFrame(api);
-    raf = requestAnimationFrame(loop);
-  }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); });
-  raf = requestAnimationFrame(loop);
-
-  const api = {
-    st,
-    get key() { return st.A; },
-    // erstes Bild setzen
-    async set(key) { const s = await loadShot(key); if (!s.t) return; st.A = key; fade = null; st.par = 1; setAB(s, s, 0); st.ready = true; },
-    // Bild einer gerenderten Kamerafahrt, nahe an Haltepunkten weich in das scharfe Standbild überblendet
-    // a/b: benachbarte Bilder der Kamerafahrt, fr: Anteil dazwischen (weiche Zwischenbilder statt Sprünge)
-    seqInit(urls) {
-      if (SQ.urls) return; SQ.urls = urls; let i = 0; loadTex('img/r/seq/flow.png', false).then(t => { U.tF.value = t; });
-      const next = () => { if (i >= urls.length) return; const k = i++; fetch(urls[k]).then(r => r.ok ? r.blob() : null).then(bl => { SQ.blobs[k] = bl; seqPump(); }, () => {}).then(next); };
-      for (let c = 0; c < 4; c++) next();
-    },
-    frameMix(f, stillKey, w) {
-      SQ.last = [f, stillKey, w]; if (f !== SQ.f) { SQ.dir = f > SQ.f ? 1 : -1; SQ.f = f; } seqPump();
-      const s = shotData[stillKey];
-      if (s && s.t && w >= 1) { fade = null; U.tA.value = U.tB.value = s.t; U.zA.value = U.zB.value = s.z; U.mixF.value = 0; st.par = 1; st.A = stillKey; dirty = true; return; }
-      const n = SQ.urls ? SQ.urls.length : 0, i0 = Math.min(n - 1, Math.floor(f)), i1 = Math.min(n - 1, i0 + 1);
-      let ta = SQ.tex.get(i0), tb = SQ.tex.get(i1), fr = f - i0;
-      if (!ta && !tb) { let bd = 1e9; for (const [i, t] of SQ.tex) { const d = Math.abs(i - f); if (d < bd) { bd = d; ta = t; } } tb = ta; fr = 0; }
-      else if (!ta) { ta = tb; fr = 0; } else if (!tb) { tb = ta; fr = 0; }
-      if (!ta) { st.A = null; return; }
-      fade = null; st.A = null; U.tA.value = ta; U.zA.value = flatZ; U.tB.value = tb; U.zB.value = flatZ; U.mixF.value = fr;
-      const fl = ta !== tb && fr > 0 && U.tF.value && FSC[i0]; U.fOn.value = fl ? 1 : 0;
-      if (fl) { U.fc.value.set((i0 % 10) / 10, 1 - (Math.floor(i0 / 10) + 1) / 8, .1, .125); U.fs.value = FSC[i0]; }
-      if (s && s.t && w > 0) { U.tS.value = s.t; U.zS.value = s.z; U.sW.value = w; st.par = w; } else { U.sW.value = 0; st.par = 0; }
-      dirty = true;
-    },
-    // weicher Wechsel zu einem anderen Bild
-    async show(key, dur = .9) {
-      if (key === st.A && !fade) return; const s = await loadShot(key); if (!s.t) return;
-      if (!st.ready) { await api.set(key); return; }
-      if (fade) { U.tA.value = U.tB.value; U.zA.value = U.zB.value; }
-      st.par = 1; U.tB.value = s.t; U.zB.value = s.z; U.mixF.value = 0;
-      if (RM || dur <= 0) { U.tA.value = s.t; U.zA.value = s.z; st.A = key; fade = null; return; }
-      fade = { t: performance.now(), d: dur * 1000, key };
-    },
-    // gescrubbte Überblendung zwischen zwei geladenen Bildern (Scroll)
-    blend(keyA, keyB, f) {
-      const a = shotReady[keyA], b = shotReady[keyB]; if (!a || !b) return;
-      Promise.all([a, b]).then(([sa, sb]) => { if (!sa.t || !sb.t) return; fade = null; st.A = f < .5 ? keyA : keyB; setAB(sa, sb, f); });
-    },
-    preload(keys) { keys.forEach((k, i) => setTimeout(() => loadShot(k), 120 * i)); },
-    // Bildkoordinate (0..1, oben links) → Bildschirmposition im Canvas
-    project([ix, iy]) {
-      const sx = U.scl.value.x, sy = U.scl.value.y, z = U.zoom.value, c = U.ctr.value;
-      const u = (ix - c.x) * z / sx + .5, v = ((1 - iy) - c.y) * z / sy + .5, r = canvas.getBoundingClientRect();
-      return { x: r.left + u * r.width, y: r.top + (1 - v) * r.height, ok: u > .02 && u < .98 && v > .02 && v < .98 };
-    },
-    resize, canvas
-  };
-  return api;
-}
-
 /* ---------------- Mengen und Geometrie der Terrasse (Grundlage für Stückliste und Draufsicht) ---------------- */
 function calcInfo(c) {
   const { w, d } = c, L = c.shape === 'l', cw = Math.round(w * .42 * 10) / 10, pz0 = d / Math.max(1, Math.round(d / .6)), cd = Math.max(pz0, Math.round(d * .45 / pz0) * pz0);
@@ -1637,38 +1441,52 @@ function CfgComp(canvas) {
   return api;
 }
 
-/* ---------------- HERO ---------------- */
+/* ---------------- AUFBAU: ein Film, einmal abgespielt; die Schritte laufen mit der Filmzeit ---------------- */
 const isNarrow = () => innerWidth < 860;
-const heroState = { cover: 'wa', s: 0, lbl: { belag: 0, profil: 0, fuss: 0, grund: 0 } };
-const lblEls = Object.fromEntries($$('.lbl').map(e => [e.dataset.k, e]));
 const isEvening = () => { const { h } = berlinNow(); return h >= 19 || h < 7; };
-const heroKey = (id = heroState.cover) => `hero_${id}_${isEvening() ? 'n' : 'd'}`;
-const HERO_FOCUS = () => isNarrow() ? [.56, .78] : [.6, .5];
-const HERO_Z = () => isNarrow() ? 1.15 : 1.03;
-const hero = Scene25($('#hero3d'), {
-  focus: HERO_FOCUS, zoom: HERO_Z(), foc: .5, amt: .02, pointerHost: $('#system'),
-  afterFrame(api) {
-    for (const k in lblEls) {
-      const el = lblEls[k], v = heroState.lbl[k]; if (v < .01) { el.style.opacity = 0; continue; }
-      const p = api.project(LBL[k]); el.classList.toggle('flip', p.x > innerWidth - 190); el.style.opacity = p.ok ? v : 0; el.style.transform = `translate3d(${p.x}px,${p.y - (1 - v) * 10}px,0)`;
-    }
-  }
-});
 function setLiveLabel() { const el = $('#liveTxt'); if (!el) return; const { h, m } = berlinNow(); el.textContent = `Live · Stockach ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} · ${isEvening() ? 'Abendstimmung' : 'Tageslicht'}`; }
-setLiveLabel();
-setInterval(() => { setLiveLabel(); if (heroState.s < .01 || heroState.s > 3.99) hero.show(heroKey(), 2.4); }, 60000);
+setLiveLabel(); setInterval(setLiveLabel, 60000);
+const aufbau = $('#system'), aufV = $('#aufbauV'), stepsEl = $('#steps'), steps = $$('.xr-s', stepsEl), aufReplay = $('#aufbauReplay');
+const STEP_T = steps.map(e => +e.dataset.t), AUF_LEN = 5.95;
+{ const im = new Image(); im.onload = im.onerror = () => window.__lp && window.__lp.done('scene'); im.src = aufV.poster; }
+function setStep(t) {
+  steps.forEach((el, i) => {
+    const t0 = STEP_T[i], t1 = i < steps.length - 1 ? STEP_T[i + 1] : AUF_LEN, on = t >= t0 && t < t1, done = t >= t1;
+    el.classList.toggle('on', on); el.classList.toggle('done', done);
+    el.firstElementChild.style.setProperty('--p', (on ? clamp((t - t0) / (t1 - t0)) : done ? 1 : 0).toFixed(3));
+  });
+}
+const aufTick = () => setStep(aufV.currentTime);
+let aufPlaying = false;
+function aufStart() { if (aufPlaying) return; aufPlaying = true; gsap.ticker.add(aufTick); }
+function aufStop() { if (!aufPlaying) return; aufPlaying = false; gsap.ticker.remove(aufTick); }
+function aufEnd() {
+  aufStop(); setStep(AUF_LEN); steps[steps.length - 1].classList.add('on'); steps[steps.length - 1].classList.remove('done');
+  aufbau.classList.add('ended');
+  if (isNarrow()) { gsap.to(stepsEl, { autoAlpha: 0, y: 12, duration: .5, delay: 1.6 }); gsap.to('#heroCopy', { autoAlpha: 1, y: 0, duration: .9, delay: 1.9, ease: 'expo.out' }); }
+}
+function playAufbau() {
+  aufbau.classList.remove('ended'); gsap.killTweensOf([stepsEl, '#heroCopy']);
+  setStep(0); gsap.to(stepsEl, { autoAlpha: 1, y: 0, duration: .7, ease: 'expo.out' });
+  if (isNarrow()) gsap.to('#heroCopy', { autoAlpha: 0, y: 16, duration: .6, delay: .6 });
+  try { aufV.currentTime = 0; } catch {}
+  const p = aufV.play(); if (p && p.catch) p.catch(aufEnd);
+}
+aufV.addEventListener('playing', aufStart); aufV.addEventListener('pause', aufStop); aufV.addEventListener('ended', aufEnd);
+aufReplay.addEventListener('click', playAufbau);
 let heroIntro;
-if (RM) heroIntro = gsap.timeline();
-else {
-  hero.st.zoom = HERO_Z() * 1.12; hero.st.dim = .35;
+if (RM) {
+  heroIntro = gsap.timeline(); setStep(AUF_LEN); steps.forEach(e => e.classList.add('on')); aufbau.classList.add('ended');
+  aufReplay.lastChild.textContent = 'Abspielen'; if (!isNarrow()) gsap.set(stepsEl, { autoAlpha: 1 });
+} else {
+  gsap.set(stepsEl, { y: 14 });
   heroIntro = gsap.timeline({ paused: true, scrollTrigger: { trigger: '#system', start: 'top 60%', once: true, onEnter: () => heroIntro.play() } })
-    .to(hero.st, { zoom: HERO_Z(), duration: 3.2, ease: 'expo.out' }, 0)
-    .to(hero.st, { dim: 1, duration: 1.6, ease: 'power2.out' }, 0)
-    .from('#heroCopy', { y: 36, opacity: 0, duration: 1.5, ease: 'expo.out' }, .25)
-    .from('#hAufbau .ln>span', { yPercent: 112, duration: 1.35, ease: 'expo.out', stagger: .11 }, .4)
-    .from('#heroCopy>.eyebrow,#heroCopy>.lead', { y: 18, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .09 }, .7)
-    .from('#heroSide .switch', { y: 20, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .1 }, .85)
-    .from('#cue', { y: 20, opacity: 0, duration: 1.2, ease: 'expo.out' }, 1.15);
+    .from('#heroCopy', { y: 36, opacity: 0, duration: 1.5, ease: 'expo.out' }, 0)
+    .from('#hAufbau .ln>span', { yPercent: 112, duration: 1.35, ease: 'expo.out', stagger: .11 }, .15)
+    .from('#heroCopy>.eyebrow,#heroCopy>.lead', { y: 18, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .09 }, .45)
+    .call(playAufbau, null, .9);
+  // Film schon laden, kurz bevor der Abschnitt ins Bild kommt
+  ScrollTrigger.create({ trigger: '#system', start: 'top 180%', once: true, onEnter() { aufV.preload = 'auto'; try { aufV.load(); } catch {} } });
 }
 /* ---------------- INTRO-FILM ---------------- */
 const introEl = $('#start'), introV = $('#introV');
@@ -1690,55 +1508,6 @@ function startIntro() {
   const p = introV.play(); if (p && p.catch) p.catch(introStatic);
 }
 if (window.__lpOpen || !window.__lp) startIntro(); else addEventListener('lotters:open', startIntro, { once: true });
-hero.set(heroKey()).then(() => {
-  requestAnimationFrame(() => requestAnimationFrame(() => window.__lp && window.__lp.done('scene')));
-  hero.preload(['xr_0', 'xr_1', 'xr_2', ...['wl', 'sh', 'sb'].map(heroKey)]); setTimeout(preloadFrames, 600);
-});
-const heroCovers = ['wa', 'wl', 'sh', 'sb'];
-const sw = $('#heroSwitch');
-heroCovers.forEach(id => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', id === heroState.cover ? 'true' : 'false');
-  b.innerHTML = `<span class="sw" style="background-image:url(${sampleURL(id, 96)})"></span>${COVERS[id].name}`; b.dataset.id = id;
-  b.addEventListener('click', () => heroSwap(id)); sw.appendChild(b);
-});
-function heroSwap(id) {
-  if (id === heroState.cover) return; heroState.cover = id;
-  $$('.chip', sw).forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false'));
-  if (heroState.s < .01 || heroState.s > 3.99) hero.show(heroKey(), .9); else applySeq();
-}
-// Scroll-Röntgen als gerenderte Kamerafahrt: Totale → Systemansicht → Dielen heben ab → Profile heben ab → zurück
-const SEQN = { move: 32, planks: 24, profiles: 20 }, SEQ0 = { move: 0, planks: 32, profiles: 56 }, NFR = 76;
-const frameURL = i => { const seg = i < 32 ? 'move' : i < 56 ? 'planks' : 'profiles'; return `img/r/seq/${seg}_${String(i - SEQ0[seg]).padStart(3, '0')}.jpg?v=2`; };
-function preloadFrames() { hero.seqInit(Array.from({ length: NFR }, (_, i) => frameURL(i))); }
-const stillAt = k => [heroKey(), 'xr_0', 'xr_1', 'xr_2', heroKey()][k];
-function applySeq() {
-  const s = clamp(heroState.s, 0, 4);
-  const f = s <= 1 ? s * 31 : s <= 2 ? 32 + (s - 1) * 23 : s <= 3 ? 56 + (s - 2) * 19 : 75 - (s - 3) * 75;
-  const k = Math.round(s), dist = Math.abs(s - k), w = clamp(1 - dist / (k === 0 || k === 4 ? .24 : .06));
-  hero.frameMix(f, stillAt(k), w);
-  hero.st.push = 0;
-}
-const xr = $('#xr'), xs = $$('.xr-s');
-const htl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#system', start: 'top top', end: 'bottom bottom', scrub: .9 } });
-const rail = $('#rail'), railEls = $$('#rail div'), RAIL = [[1, 3.2], [3.2, 5.1], [5.1, 7], [7, 9.4]], railT = { t: 0 };
-htl.to('#heroCopy', { autoAlpha: 0, y: -30, duration: .8 }, 0)
-  .to('#heroSide', { autoAlpha: 0, y: 20, duration: .6 }, 0)
-  .to(rail, { autoAlpha: 1, duration: .5 }, .9)
-  .to(railT, { t: 10, duration: 10, onUpdate() { railEls.forEach((el, i) => { const p = clamp((railT.t - RAIL[i][0]) / (RAIL[i][1] - RAIL[i][0])); el.firstElementChild.nextElementSibling.style.setProperty('--p', p.toFixed(3)); el.classList.toggle('on', p > 0 && (p < 1 || i === 3)); }); } }, 0)
-  .to(xr, { autoAlpha: 1, duration: .5 }, .9)
-  .to(heroState, { s: 1, duration: 2.0, ease: 'power2.inOut', onUpdate: applySeq }, .3)
-  .to(heroState, { s: 2, duration: 1.0, ease: 'power2.inOut', onUpdate: applySeq }, 3.0)
-  .to(heroState, { s: 3, duration: 1.0, ease: 'power2.inOut', onUpdate: applySeq }, 4.8)
-  .fromTo(xs[0], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .5 }, 1.0).to(xs[0], { autoAlpha: 0, y: -20, duration: .35 }, 3.0)
-  .fromTo(xs[1], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .45 }, 3.45).to(xs[1], { autoAlpha: 0, y: -20, duration: .35 }, 4.85)
-  .fromTo(xs[2], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .45 }, 5.3).to(xs[2], { autoAlpha: 0, y: -20, duration: .35 }, 7.0)
-  .to(heroState.lbl, { belag: 1, duration: .5 }, 3.75)
-  .to(heroState.lbl, { profil: 1, fuss: 1, duration: .5 }, 5.55)
-  .to(heroState.lbl, { grund: 1, duration: .5 }, 5.8)
-  .to(heroState.lbl, { belag: 0, profil: 0, fuss: 0, grund: 0, duration: .4 }, 6.9)
-  .to(heroState, { s: 4, duration: 2.0, ease: 'power2.inOut', onUpdate: applySeq }, 7.0)
-  .fromTo(xs[3], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .45 }, 7.2)
-  .to({}, { duration: .6 }, 9.4);
 
 /* ---------------- BENTO material showcase ---------------- */
 const matSeg = $('#matSeg'), matSw = $('#matSw'); let matType = 'wpc', matCover = 'wa', matLayer = 1;

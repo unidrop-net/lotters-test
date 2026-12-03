@@ -478,34 +478,20 @@ svg.mark{display:block;width:100%;height:auto;box-sizing:border-box;padding-top:
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 
-/* PRELOADER — Werkbank: Stellfüße, Profil, dann Diele für Diele */
+/* PRELOADER — nur das Logo, im Ton des Hero-Films */
 html.is-loading,html.is-loading body{overflow:hidden}
-.pre{position:fixed;inset:0;z-index:200;background:var(--night);color:var(--on-night);display:grid;place-items:center;clip-path:inset(0 0 0 0 round 0px);animation:preFail .3s 9s forwards}
+.pre{position:fixed;inset:0;z-index:200;background:#070b16;color:var(--on-night);display:grid;place-items:center;clip-path:inset(0 0 0 0 round 0px);animation:preFail .3s 9s forwards}
 .pre.pre{animation:preFail .3s 9s forwards!important}
 @keyframes preFail{to{opacity:0;visibility:hidden}}
-.pre::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 46%,rgba(255,196,140,.08),rgba(255,196,140,0) 70%);pointer-events:none}
-.pre-mark{position:relative;display:grid;justify-items:center;gap:34px}
-.pre-deck{position:relative;width:148px;height:96px}
-.pre-deck .pl{position:absolute;left:0;width:148px;height:10px;border-radius:2px;background:linear-gradient(90deg,#4A4F56,#6A7078 60%,#545A61);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transform-origin:0 50%;animation:plIn 1s var(--ease) both}
-.pre-deck .pl:nth-child(1){top:0;animation-delay:.42s}
-.pre-deck .pl:nth-child(2){top:13px;animation-delay:.5s}
-.pre-deck .pl:nth-child(3){top:26px;animation-delay:.58s}
-.pre-deck .pl:nth-child(4){top:39px;animation-delay:.66s}
-.pre-deck .pl:nth-child(5){top:52px;animation-delay:.74s}
-.pre-deck .pf{position:absolute;left:12px;right:12px;top:66px;height:5px;border-radius:2px;background:linear-gradient(90deg,#B9BEC4,#EEF0F2 45%,#AEB3BA);transform-origin:0 50%;animation:plIn .9s var(--ease) .2s both}
-.pre-deck .ft{position:absolute;top:71px;width:4px;height:16px;border-radius:1px;background:#7D8288;transform-origin:50% 100%;animation:ftIn .7s var(--ease) both}
-.pre-deck .ft::after{content:"";position:absolute;left:-9px;bottom:-3px;width:22px;height:4px;border-radius:2px;background:#5B6066}
-.pre-deck .ft:nth-of-type(1){left:30px}
-.pre-deck .ft:nth-of-type(2){right:30px;animation-delay:.08s}
-@keyframes plIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
-@keyframes ftIn{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
-@keyframes wdIn{from{transform:translateY(115%)}to{transform:none}}
-.pre-logo{display:block;height:28px;width:auto;aspect-ratio:722/162;color:var(--on-night);animation:lgIn 1.1s var(--ease) .86s both}
+.pre::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 50%,rgba(255,196,140,.07),rgba(255,196,140,0) 70%);pointer-events:none}
+.pre-mark{position:relative;display:grid;justify-items:center}
+.pre-logo{display:block;width:min(400px,60vw);height:auto;aspect-ratio:722/162;color:#fff;--logo-red:#D21135;filter:drop-shadow(0 10px 34px rgba(0,0,0,.4));animation:lgIn 1.2s var(--ease) .25s both}
 @keyframes lgIn{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
 .pre-foot{position:absolute;left:var(--gl);right:var(--gr);bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--on-night-2)}
 .pre-num{font-variant-numeric:tabular-nums;color:var(--on-night)}
 .pre-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.08)}
 .pre-bar i{display:block;height:100%;background:linear-gradient(90deg,rgba(255,255,255,.6),#fff);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:860px){.pre-logo{width:min(300px,72vw)}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
@@ -516,7 +502,6 @@ html.is-loading,html.is-loading body{overflow:hidden}
 <div class="pre" id="pre" role="status" aria-live="polite">
   <span class="sr">Seite wird geladen</span>
   <div class="pre-mark" aria-hidden="true">
-    <div class="pre-deck"><span class="pl"></span><span class="pl"></span><span class="pl"></span><span class="pl"></span><span class="pl"></span><span class="pf"></span><span class="ft"></span><span class="ft"></span></div>
     <svg class="pre-logo" viewBox="4 0 722 162"><use href="#lotters-wm"/></svg>
   </div>
   <div class="pre-foot" aria-hidden="true"><span>Bodensystem · Stockach am Bodensee</span><span class="pre-num" id="preNum">000</span></div>
@@ -833,8 +818,6 @@ html.is-loading,html.is-loading body{overflow:hidden}
     if (RM) { gsap.to(pre, { autoAlpha: 0, duration: .3, onComplete: cleanup }); done(); open(); return; }
     gsap.timeline({ onComplete: cleanup })
       .to('.pre-logo', { clipPath: 'inset(0 0 0 100%)', duration: .6, ease: 'power3.in' }, 0)
-      .to('.pre-deck .pl', { scaleX: 0, transformOrigin: '100% 50%', duration: .55, stagger: .04, ease: 'power3.in' }, .05)
-      .to('.pre-deck .pf,.pre-deck .ft', { opacity: 0, duration: .35 }, .3)
       .to('.pre-foot', { opacity: 0, duration: .3 }, .2)
       .add(done, .55)
       .add(open, .78)

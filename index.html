@@ -335,26 +335,38 @@ p{margin:0}
 .slot.alu{border:0;background:linear-gradient(135deg,#eef0f2 0%,#b9bec4 45%,#e2e5e8 60%,#9aa0a7 100%);color:var(--ink)}
 .slot.alu span{position:absolute;left:8px;bottom:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:#2a2d31}
 .tray-note{font-size:14px;color:var(--ink-3);min-height:22px}
-.case{position:relative;padding:10px;border-radius:2.6rem;background:linear-gradient(180deg,#26272a,#1b1c1e);box-shadow:0 50px 90px -40px rgba(19,20,22,.6),inset 0 1px 0 rgba(255,255,255,.08)}
-.case::before{content:"";position:absolute;left:50%;top:-22px;width:150px;height:34px;margin-left:-75px;border:9px solid #232427;border-bottom:0;border-radius:20px 20px 0 0}
-.case-in{border-radius:calc(2.6rem - 10px);background:#141517;padding:clamp(14px,2vw,22px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
-.smp{position:relative;aspect-ratio:1;border-radius:10px;background-size:cover;background-position:center;background-color:#2a2b2d;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 8px 16px -8px rgba(0,0,0,.7);transition:transform .6s var(--ease),box-shadow .5s var(--ease)}
-.smp:hover{transform:translateY(-4px)}
-.smp:active{transform:scale(.97)}
-.smp .rake{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%,rgba(0,0,0,.28));pointer-events:none}
-.smp .tg{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--ink);border-radius:6px;padding:11px 9px 6px;display:grid;gap:0;text-align:left;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+/* Der Koffer ist ein Render; die Muster sind Klickflächen über dem Bild */
+.case{position:relative;margin:0 auto;max-width:720px}
+.case-img{display:block;width:100%;height:auto}
+.case-in{position:absolute;inset:0}
+.smp{position:absolute;border-radius:4px;transition:box-shadow .5s var(--ease);z-index:1}
+.smp:hover,.smp[aria-pressed="true"]{z-index:2}
+.smp::before{content:"";position:absolute;inset:0;border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,0);transition:box-shadow .4s var(--ease)}
+.smp:hover::before{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.smp:active .tg{transform:scale(.96)}
+.smp .tg{position:absolute;left:-5px;bottom:-9px;background:#fff;color:var(--ink);border-radius:4px;padding:7px 6px 4px;display:flex;gap:5px;align-items:baseline;text-align:left;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);transform-origin:50% 0;animation:sway 6s ease-in-out infinite;transition:transform .5s var(--ease),box-shadow .5s var(--ease);white-space:nowrap}
 .smp:nth-child(2n) .tg{animation-delay:-2s}
 .smp:nth-child(3n) .tg{animation-delay:-3.6s}
-.smp .tg::before{content:"";position:absolute;top:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#cfcfcb}
-.smp .tg .mono{font-size:9.5px;color:var(--accent)}
-.smp .tg b{font-size:12px;font-weight:600;line-height:1.2}
-.smp[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--accent),0 18px 30px -12px rgba(0,0,0,.8);transform:translateY(-6px)}
-.smp .ck{position:absolute;right:9px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .5s var(--ease)}
-.smp .ck svg{width:13px;height:13px}
+.smp .tg::before{content:"";position:absolute;top:2px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#cfcfcb}
+.smp .tg .mono{font-size:8px;color:var(--accent)}
+.smp .tg b{font-size:10px;font-weight:600;line-height:1.1}
+.smp:hover .tg{transform:translateY(-3px)}
+.smp[aria-pressed="true"]::before{box-shadow:0 0 0 2.5px var(--accent)}
+.smp[aria-pressed="true"] .tg{box-shadow:0 0 0 1.5px var(--accent),0 10px 20px -8px rgba(0,0,0,.6)}
+.smp .ck{position:absolute;right:5px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .5s var(--ease);box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
+.smp .ck svg{width:12px;height:12px}
 .smp[aria-pressed="true"] .ck{opacity:1;transform:scale(1)}
+.smp:focus-visible{outline:none}
+.smp:focus-visible::before{box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--accent)}
+.case-profil{position:absolute;pointer-events:none}
+.case-profil .tg{position:absolute;left:-5px;bottom:-10px;background:#fff;color:var(--ink);border-radius:4px;padding:7px 6px 4px;font-size:10px;font-weight:600;line-height:1.1;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);white-space:nowrap}
+.case-profil .tg::before{content:"";position:absolute;top:2px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#cfcfcb}
+.case-profil .tg small{display:block;font-family:var(--mono);font-size:8px;font-weight:400;color:var(--ink-3)}
 .flyer{position:fixed;left:0;top:0;z-index:70;border-radius:10px;background-size:cover;background-position:center;pointer-events:none;box-shadow:0 20px 40px -12px rgba(0,0,0,.5)}
 @media (max-width:980px){.muster{grid-template-columns:1fr}.case{margin-top:24px}}
-@media (max-width:480px){.smp .tg{padding:8px 6px 4px;left:5px;bottom:5px}.smp .tg b{font-size:9.5px}.smp .tg .mono{font-size:8.5px}}
+
+.smp .tg b.short{display:none}
+@media (max-width:600px){.smp .tg{left:-2px;right:-2px;bottom:-6px;padding:6px 3px 3px;gap:3px;justify-content:center;white-space:normal}.smp .tg b{font-size:8px;letter-spacing:-.01em}.smp .tg b.full{display:none}.smp .tg b.short{display:inline}.smp .tg .mono{font-size:6.5px}.smp .ck{width:16px;height:16px;right:3px;top:8px}.smp .ck svg{width:10px;height:10px}.case-profil .tg{font-size:8px;padding:5px 4px 3px;left:0;bottom:-8px}.case-profil .tg small{font-size:6.5px}}
 
 /* FEEL */
 .scrub{font-size:clamp(1.9rem,3.6vw,3.35rem);line-height:1.12;letter-spacing:-.035em;font-weight:550;max-width:24ch}
@@ -785,7 +797,10 @@ html.is-loading,html.is-loading body{overflow:hidden}
       </div>
       <div><button class="btn btn-dark" type="button" id="boxCta" disabled>Musterbox anfordern<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
     </div>
-    <div class="case"><div class="case-in" id="caseGrid" role="group" aria-label="Musterkoffer"></div></div>
+    <div class="case">
+      <img class="case-img" src="img/koffer.webp" alt="Aufgeklappter LOTTERS-Musterkoffer mit neun Belagmustern und einem Stück Profil im Schaumstoffeinsatz" width="1400" height="1683" loading="lazy" decoding="async">
+      <div class="case-in" id="caseGrid" role="group" aria-label="Musterkoffer"></div>
+    </div>
   </div>
 </section>
 
@@ -1108,6 +1123,8 @@ function tileCanvas(id, seed = 1) {
 }
 const urlCache = new Map();
 function sampleURL(id, size = 420) {
+  return `img/muster/${id}.webp`;
+  /* eslint-disable-next-line no-unreachable */
   const key = id + size; if (urlCache.has(key)) return urlCache.get(key);
   const c = COVERS[id], cv = document.createElement('canvas'); cv.width = cv.height = size; const ctx = cv.getContext('2d');
   if (c.type === 'stein') {
@@ -1544,14 +1561,17 @@ showType('wpc', true);
 /* ---------------- MUSTERBOX ---------------- */
 const box = []; const MAXBOX = 4; const caseGrid = $('#caseGrid'), tray = $('#tray');
 const ic = { plus: '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>', x: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>', ck: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg>' };
+// Klickflächen in Prozent des Koffer-Renders (aus der Blender-Kamera projiziert)
+const HOTSPOTS = {"wa":[23.21,46.14,13.72,9.64],"wl":[38.65,46.14,13.3,9.64],"wg":[53.67,46.14,13.72,9.64],"wt":[22.18,55.65,14.36,10.37],"ws":[38.34,55.65,13.92,10.37],"sh":[54.04,56.3,14.26,9.72],"sz":[21.16,66.69,14.98,10.56],"sb":[38.03,66.69,14.54,10.56],"st":[54.45,66.69,14.98,10.56],"profil":[24.49,76.27,41.61,4.91]};
 ORDER.forEach((id, i) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'smp'; b.dataset.id = id; b.setAttribute('aria-pressed', 'false');
+  const [x, y, w, h] = HOTSPOTS[id]; b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
   b.setAttribute('aria-label', `Muster ${String(i + 1).padStart(2, '0')}, ${COVERS[id].name}`);
-  b.innerHTML = `<span class="rake"></span><span class="tg" aria-hidden="true"><span class="mono">${String(i + 1).padStart(2, '0')}</span><b>${COVERS[id].name}</b></span><span class="ck">${ic.ck}</span>`;
+  b.innerHTML = `<span class="tg" aria-hidden="true"><span class="mono">${String(i + 1).padStart(2, '0')}</span><b class="full">${COVERS[id].name}</b><b class="short">${COVERS[id].short}</b></span><span class="ck">${ic.ck}</span>`;
   b.addEventListener('click', () => toggleSample(id)); caseGrid.appendChild(b);
 });
-let sampleQueue = ORDER.slice();
-function paintSamples() { const id = sampleQueue.shift(); if (!id) return; $(`.smp[data-id="${id}"]`).style.backgroundImage = `url(${sampleURL(id, 420)})`; if (window.requestIdleCallback) requestIdleCallback(paintSamples); else setTimeout(paintSamples, 16); }
+{ const [x, y, w, h] = HOTSPOTS.profil, p = document.createElement('div'); p.className = 'case-profil'; p.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; p.innerHTML = '<span class="tg">LOTTERS-Profil<small>liegt immer bei</small></span>'; caseGrid.appendChild(p); }
+function paintSamples() {}
 function renderTray() {
   tray.innerHTML = '';
   const alu = document.createElement('div'); alu.className = 'slot alu'; alu.innerHTML = '<span>PROFIL</span>'; alu.setAttribute('aria-label', 'Stück LOTTERS-Profil, immer dabei'); tray.appendChild(alu);

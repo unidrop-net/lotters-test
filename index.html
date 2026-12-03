@@ -157,7 +157,7 @@ p{margin:0}
   .nav-box{margin-left:0;padding:0 6px}
 }
 
-/* INTRO — Hero-Film, läuft einmal pro Sitzung */
+/* INTRO — Hero-Film, läuft bei jedem Laden */
 .intro{position:relative;height:100vh;height:100dvh;min-height:540px;background:#070b16;overflow:hidden;color:var(--on-night)}
 .intro-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;opacity:0}
 .intro.ready .intro-v{opacity:1}
@@ -935,7 +935,6 @@ if (RM) {
 }
 /* ---------------- INTRO-FILM ---------------- */
 const introEl = $('#start'), introV = $('#introV');
-const introSeen = (() => { try { return sessionStorage.getItem('lotters-intro') === '1'; } catch { return false; } })();
 const introTL = gsap.timeline({ paused: true })
   .to('.intro-logo', { opacity: 1, y: 0, duration: 1.5, ease: 'expo.out' }, 0)
   .fromTo('.intro-btn', { y: 14 }, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out' }, .4)
@@ -943,9 +942,9 @@ const introTL = gsap.timeline({ paused: true })
 function introStatic() { introEl.classList.add('ready'); introTL.progress(1); }
 function startIntro() {
   ScrollTrigger.refresh();
-  if (RM || introSeen || typeof introV.play !== 'function') { introStatic(); return; }
+  if (RM || typeof introV.play !== 'function') { introStatic(); return; }
   let shown = false;
-  const reveal = () => { if (shown) return; shown = true; introTL.play(); try { sessionStorage.setItem('lotters-intro', '1'); } catch {} };
+  const reveal = () => { if (shown) return; shown = true; introTL.play(); };
   introV.addEventListener('playing', () => introEl.classList.add('ready'), { once: true });
   introV.addEventListener('timeupdate', function onT() { if (introV.currentTime >= 3.5) { introV.removeEventListener('timeupdate', onT); reveal(); } });
   introV.addEventListener('ended', reveal, { once: true });

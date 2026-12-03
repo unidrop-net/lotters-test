@@ -689,9 +689,9 @@ html.is-loading,html.is-loading body{overflow:hidden}
       </div>
       <ol class="steps glass-d" id="steps" aria-label="Die vier Schichten des Systems">
         <li class="xr-s" data-t="0"><b aria-hidden="true"></b><span class="k">01 · Unter der Oberfläche</span><p>Was trägt, sieht man später nicht. Darum zeigen wir es jetzt.</p></li>
-        <li class="xr-s" data-t="1.45"><b aria-hidden="true"></b><span class="k">02 · LOTTERS-Profil</span><p>Nut und Feder mit eingebauter Rinne. Regenwasser läuft ab, statt stehen zu bleiben.</p><small>Keine Staunässe, kein Algenbefall, keine Frostschäden.</small></li>
-        <li class="xr-s" data-t="2.55"><b aria-hidden="true"></b><span class="k">03 · Unterkonstruktion</span><p>Alu-Rechteckrohr alle 60 bis 80 cm, auf höhenverstellbaren Stellfüßen.</p><small>Auch bei Gefälle oder Setzungen bleibt die Fläche plan.</small></li>
-        <li class="xr-s" data-t="4.5"><b aria-hidden="true"></b><span class="k">04 · Fertig</span><p>Am Ende sieht man nur Ihre Terrasse. Keine Schraubenköpfe, kein Klappern.</p></li>
+        <li class="xr-s" data-t="1.39"><b aria-hidden="true"></b><span class="k">02 · LOTTERS-Profil</span><p>Nut und Feder mit eingebauter Rinne. Regenwasser läuft ab, statt stehen zu bleiben.</p><small>Keine Staunässe, kein Algenbefall, keine Frostschäden.</small></li>
+        <li class="xr-s" data-t="2.44"><b aria-hidden="true"></b><span class="k">03 · Unterkonstruktion</span><p>Alu-Rechteckrohr alle 60 bis 80 cm, auf höhenverstellbaren Stellfüßen.</p><small>Auch bei Gefälle oder Setzungen bleibt die Fläche plan.</small></li>
+        <li class="xr-s" data-t="4.31"><b aria-hidden="true"></b><span class="k">04 · Fertig</span><p>Am Ende sieht man nur Ihre Terrasse. Keine Schraubenköpfe, kein Klappern.</p></li>
       </ol>
       <button type="button" class="replay" id="aufbauReplay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9"/><path d="M2.5 2.5v3.3h3.3"/></svg>Noch einmal</button>
     </div>
@@ -1452,7 +1452,7 @@ const isEvening = () => { const { h } = berlinNow(); return h >= 19 || h < 7; };
 function setLiveLabel() { const el = $('#liveTxt'); if (!el) return; const { h, m } = berlinNow(); el.textContent = `Live · Stockach ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} · ${isEvening() ? 'Abendstimmung' : 'Tageslicht'}`; }
 setLiveLabel(); setInterval(setLiveLabel, 60000);
 const aufbau = $('#system'), aufV = $('#aufbauV'), stepsEl = $('#steps'), steps = $$('.xr-s', stepsEl), aufReplay = $('#aufbauReplay');
-const STEP_T = steps.map(e => +e.dataset.t), AUF_LEN = 5.95;
+const STEP_T = steps.map(e => +e.dataset.t), AUF_LEN = 5.7;
 // Hochkant-Fassung fürs Handy: eigenes Poster, Quelle wählt der Browser über das media-Attribut
 if (matchMedia('(orientation: portrait)').matches) aufV.poster = 'img/clips/aufbau-portrait-poster.webp';
 { const im = new Image(); im.onload = im.onerror = () => window.__lp && window.__lp.done('scene'); im.src = aufV.poster; }

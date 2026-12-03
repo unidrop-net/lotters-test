@@ -747,6 +747,7 @@ function CfgComp(canvas) {
     let x0 = 1, y0 = 1, x1 = 0, y1 = 0; const v = new THREE.Vector3();
     cam.clearViewOffset(); cam.aspect = META.FW / META.FH; cam.updateProjectionMatrix();
     pts.forEach(p => { v.set(...p).project(cam); const u = (v.x + 1) / 2, w = (1 - v.y) / 2; x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, w); y1 = Math.max(y1, w); });
+    if (innerWidth < 960) { y1 += (y1 - y0) * .62; y0 -= (y1 - y0) * .04; }  // Platz für die Bedienleiste unten
     const ca = size.w / size.h, pa = META.FW / META.FH; let cw = (x1 - x0) * 1.08, ch = (y1 - y0) * 1.14;
     if (cw * pa / ch > ca) ch = cw * pa / ca; else cw = ch * ca / pa;
     cw = Math.min(1, Math.max(.42, cw)); ch = cw * pa / ca; if (ch > 1) { ch = 1; cw = ch * ca / pa; }
@@ -852,7 +853,7 @@ function showCfgImage() { if (comp) comp.look(state.a, state.night); }
 /* Maßlinien und Ziehpunkte */
 const dimsEl = $('#dims'), dLines = $$('#dims line'), dlW = $('#dlW'), dlD = $('#dlD'), dhW = $('#dhW'), dhD = $('#dhD');
 function paintDims() {
-  if (!comp) return; const c = comp.st, w = c.w, d = c.d, top = c.stone ? META.zStein : META.zWpc, P = comp.project, o = .44, cw = $('#cfg3d').clientWidth, ch = $('#cfg3d').clientHeight;
+  if (!comp) return; dimsEl.style.visibility = comp.st.cam === 'innen' ? 'hidden' : ''; const c = comp.st, w = c.w, d = c.d, top = c.stone ? META.zStein : META.zWpc, P = comp.project, o = .44, cw = $('#cfg3d').clientWidth, ch = $('#cfg3d').clientHeight;
   const ln = (el, a, b) => { el.setAttribute('x1', a.x.toFixed(1)); el.setAttribute('y1', a.y.toFixed(1)); el.setAttribute('x2', b.x.toFixed(1)); el.setAttribute('y2', b.y.toFixed(1)); };
   const at = (el, p) => { el.style.transform = `translate3d(${clamp(p.x, 38, cw - 38).toFixed(1)}px,${clamp(p.y, 16, ch - 16).toFixed(1)}px,0) translate(-50%,-50%)`; };
   const ex = c.steps * .3;

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0E13">
+<title>Musterbox: Beläge zum Anfassen · LOTTERS</title>
+<meta name="description" content="Bis zu vier Beläge aus dem LOTTERS-Musterkoffer kostenlos nach Hause bestellen. Ein Stück des patentierten Profils liegt immer bei. Neun Farbtöne in WPC und Feinsteinzeug.">
+<link rel="canonical" href="https://www.lotters-terrassen.de/musterbox.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Musterbox: Beläge zum Anfassen · LOTTERS">
+<meta property="og:description" content="Bis zu vier Beläge aus dem LOTTERS-Musterkoffer kostenlos nach Hause bestellen. Ein Stück des patentierten Profils liegt immer bei. Neun Farbtöne in WPC und Feinsteinzeug.">
+<meta property="og:url" content="https://www.lotters-terrassen.de/musterbox.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0E13'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h18' stroke='%23F3F2EE' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>/* MUSTERBOX */
+.muster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
+.muster-copy{display:grid;gap:24px;align-content:center}
+.tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+.slot{position:relative;aspect-ratio:1;border-radius:14px;border:1.5px dashed rgba(19,20,22,.18);display:grid;place-items:center;color:var(--ink-3);overflow:hidden;transition:border-color .3s}
+.slot svg{width:18px;height:18px}
+.slot.filled{border:0;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.slot .fill{position:absolute;inset:0;background-size:cover;background-position:center}
+.slot .rm{position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.slot .rm svg{width:12px;height:12px}
+.slot.alu{border:0;background:linear-gradient(135deg,#eef0f2 0%,#b9bec4 45%,#e2e5e8 60%,#9aa0a7 100%);color:var(--ink)}
+.slot.alu span{position:absolute;left:8px;bottom:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:#2a2d31}
+.tray-note{font-size:14px;color:var(--ink-3);min-height:22px}
+/* Der Koffer ist ein Render; die Muster sind Klickflächen über dem Bild */
+.case{position:relative;margin:0 auto;max-width:720px}
+.case-img{display:block;width:100%;height:auto}
+.case-in{position:absolute;inset:0}
+.smp{position:absolute;border-radius:4px;transition:box-shadow .5s var(--ease);z-index:1}
+.smp:hover,.smp[aria-pressed="true"]{z-index:2}
+.smp::before{content:"";position:absolute;inset:0;border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,0);transition:box-shadow .4s var(--ease)}
+.smp:hover::before{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.smp:active .tg{transform:scale(.96)}
+.smp .tg{position:absolute;left:-5px;bottom:-9px;background:#fff;color:var(--ink);border-radius:4px;padding:7px 6px 4px;display:flex;gap:5px;align-items:baseline;text-align:left;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);transform-origin:50% 0;animation:sway 6s ease-in-out infinite;transition:transform .5s var(--ease),box-shadow .5s var(--ease);white-space:nowrap}
+.smp:nth-child(2n) .tg{animation-delay:-2s}
+.smp:nth-child(3n) .tg{animation-delay:-3.6s}
+.smp .tg::before{content:"";position:absolute;top:2px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#cfcfcb}
+.smp .tg .mono{font-size:8px;color:var(--accent)}
+.smp .tg b{font-size:10px;font-weight:600;line-height:1.1}
+.smp:hover .tg{transform:translateY(-3px)}
+.smp[aria-pressed="true"]::before{box-shadow:0 0 0 2.5px var(--accent)}
+.smp[aria-pressed="true"] .tg{box-shadow:0 0 0 1.5px var(--accent),0 10px 20px -8px rgba(0,0,0,.6)}
+.smp .ck{position:absolute;right:5px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .5s var(--ease);box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
+.smp .ck svg{width:12px;height:12px}
+.smp[aria-pressed="true"] .ck{opacity:1;transform:scale(1)}
+.smp:focus-visible{outline:none}
+.smp:focus-visible::before{box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--accent)}
+.case-profil{position:absolute;pointer-events:none}
+.case-profil .tg{position:absolute;left:-5px;bottom:-10px;background:#fff;color:var(--ink);border-radius:4px;padding:7px 6px 4px;font-size:10px;font-weight:600;line-height:1.1;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);white-space:nowrap}
+.case-profil .tg::before{content:"";position:absolute;top:2px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#cfcfcb}
+.case-profil .tg small{display:block;font-family:var(--mono);font-size:8px;font-weight:400;color:var(--ink-3)}
+.flyer{position:fixed;left:0;top:0;z-index:70;border-radius:10px;background-size:cover;background-position:center;pointer-events:none;box-shadow:0 20px 40px -12px rgba(0,0,0,.5)}
+@media (max-width:980px){.muster{grid-template-columns:1fr}.case{margin-top:24px}}
+
+.smp .tg b.short{display:none}
+@media (max-width:600px){.smp .tg{left:-2px;right:-2px;bottom:-6px;padding:6px 3px 3px;gap:3px;justify-content:center;white-space:normal}.smp .tg b{font-size:8px;letter-spacing:-.01em}.smp .tg b.full{display:none}.smp .tg b.short{display:inline}.smp .tg .mono{font-size:6.5px}.smp .ck{width:16px;height:16px;right:3px;top:8px}.smp .ck svg{width:10px;height:10px}.case-profil .tg{font-size:8px;padding:5px 4px 3px;left:0;bottom:-8px}.case-profil .tg small{font-size:6.5px}}
+
+.muster-copy .btn[aria-disabled="true"]{opacity:.38;pointer-events:none}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="lotters-wm"><path fill="currentColor" fill-rule="evenodd" d="M147.58,162.01C145.99,161.95 143.69,161.74 142.33,161.53C141.00,161.32 139.09,161.04 138.08,160.89C137.08,160.75 135.84,160.53 135.33,160.41C134.83,160.29 133.85,160.11 133.17,159.99C130.76,159.61 124.91,157.48 122.29,156.05C117.08,153.18 113.22,149.30 111.06,144.73C109.52,141.47 108.92,139.35 108.30,134.92C108.05,133.15 107.92,75.00 108.16,70.58C108.43,65.55 109.10,62.30 110.52,59.13C112.96,53.73 116.81,49.74 122.50,46.72C125.30,45.23 130.63,43.28 132.90,42.91C133.73,42.78 134.68,42.59 135.00,42.50C135.83,42.26 138.50,41.83 140.25,41.66C141.08,41.58 142.35,41.40 143.08,41.26C146.22,40.68 163.87,40.78 167.83,41.40C168.70,41.54 170.32,41.77 171.42,41.92C172.52,42.08 173.98,42.34 174.67,42.50C175.35,42.67 176.33,42.86 176.83,42.92C177.93,43.06 179.62,43.58 182.67,44.70C188.89,46.99 193.24,50.09 196.68,54.67C198.05,56.49 198.53,57.38 199.49,59.92C199.88,60.93 200.33,62.11 200.51,62.56C200.68,63.00 201.00,64.35 201.21,65.56L201.58,67.75L201.58,101.42L201.58,135.08L201.28,136.75C200.76,139.58 199.35,143.71 198.17,145.87C197.24,147.57 194.89,150.53 193.40,151.87C191.91,153.22 189.38,155.00 187.50,156.03C186.06,156.83 180.86,158.86 178.67,159.49C176.64,160.06 170.68,161.16 169.53,161.17C169.10,161.18 168.04,161.33 167.17,161.52C164.61,162.06 155.60,162.29 147.58,162.01ZM676.75,162.00C674.54,161.92 672.16,161.73 670.75,161.52C669.47,161.33 667.79,161.17 667.02,161.17C666.25,161.17 664.60,161.06 663.35,160.92C660.90,160.66 658.53,160.46 652.62,160.01L648.81,159.72L648.45,159.36L648.08,158.99L648.04,149.54C648.01,144.34 648.03,139.92 648.08,139.71C648.13,139.51 648.36,139.22 648.58,139.07C649.02,138.78 650.22,138.84 655.67,139.42C657.91,139.65 661.18,139.90 664.50,140.09C665.46,140.14 667.49,140.33 669.00,140.50C670.51,140.67 673.62,140.86 675.91,140.92C678.20,140.98 680.44,141.09 680.89,141.18C681.97,141.38 684.56,141.38 686.24,141.17C686.98,141.08 688.48,140.93 689.58,140.84C690.91,140.74 692.18,140.52 693.33,140.19C696.07,139.41 696.89,138.97 698.35,137.56C699.46,136.48 699.73,136.10 700.26,134.86C701.08,132.97 701.23,131.29 701.10,125.71C701.00,121.07 700.90,120.55 699.82,118.75C698.51,116.54 696.63,115.70 684.25,111.76C682.88,111.32 680.66,110.61 679.33,110.17C678.00,109.74 675.90,109.07 674.67,108.68C673.43,108.29 671.82,107.76 671.08,107.49C670.35,107.22 668.85,106.74 667.75,106.42C665.13,105.65 662.31,104.63 660.29,103.73C659.40,103.33 658.62,103.00 658.58,103.00C658.39,103.00 655.49,100.97 654.51,100.16C652.96,98.87 651.46,96.87 650.24,94.44C649.32,92.63 649.09,92.00 648.74,90.28C647.86,86.01 647.83,85.46 647.83,74.80C647.84,64.11 647.82,64.38 648.77,60.37C649.46,57.44 651.46,53.92 653.89,51.38C657.14,47.98 660.68,45.93 667.03,43.75C668.18,43.35 669.50,42.97 669.94,42.91C670.39,42.85 671.31,42.66 672.00,42.50C673.23,42.20 674.17,42.04 679.08,41.31L681.58,40.94L690.42,40.95C697.92,40.95 699.49,41.00 700.83,41.23C701.70,41.39 703.32,41.58 704.42,41.67C706.54,41.83 707.65,41.96 711.92,42.50C713.38,42.68 714.92,42.83 715.34,42.83C716.36,42.83 719.56,43.27 721.46,43.67C722.30,43.85 723.22,44.00 723.49,44.00C723.77,44.00 724.18,44.17 724.45,44.40L724.92,44.80L724.97,53.69C724.99,58.58 724.97,62.83 724.92,63.13C724.86,63.45 724.65,63.78 724.40,63.94L723.98,64.22L721.87,63.95C717.60,63.40 716.83,63.32 712.50,63.00C710.07,62.82 707.48,62.55 706.75,62.41C706.02,62.27 703.99,62.08 702.25,62.01C700.51,61.93 698.48,61.79 697.75,61.69C695.27,61.36 692.92,61.16 691.48,61.17C690.12,61.17 685.39,61.59 684.82,61.76C684.67,61.80 683.88,61.90 683.07,61.98C681.12,62.17 677.99,63.16 676.68,64.00C675.56,64.73 674.00,66.52 673.43,67.75C672.77,69.15 672.67,70.12 672.67,74.58C672.67,80.38 672.83,81.03 674.81,83.05C676.05,84.32 677.06,84.95 679.75,86.10C681.52,86.86 682.45,87.18 690.33,89.80C692.30,90.45 694.22,91.10 694.58,91.23C694.95,91.36 696.07,91.77 697.08,92.14C698.09,92.50 699.82,93.08 700.92,93.41C703.41,94.18 703.86,94.33 705.83,95.05C706.70,95.37 708.58,96.01 710.00,96.46C712.72,97.35 715.87,98.83 717.92,100.19C722.47,103.23 725.04,108.18 725.93,115.58C726.22,118.04 726.27,136.24 725.99,138.50C725.69,140.95 724.54,144.72 723.37,147.08C721.91,150.02 719.14,153.02 715.91,155.15C713.73,156.58 713.46,156.73 710.50,158.01C706.93,159.56 703.48,160.34 693.67,161.84C692.32,162.05 681.01,162.16 676.75,162.00ZM5.05,160.00C4.85,159.92 4.61,159.70 4.51,159.52C4.39,159.29 4.33,135.59 4.33,79.59L4.33,0.00L16.67,0.00L29.00,0.00L29.04,68.75L29.08,137.49L29.46,137.87L29.84,138.25L46.58,138.25L63.32,138.25L63.70,137.87L64.08,137.49L64.17,131.58L64.25,125.68L64.55,125.38L64.85,125.08L76.52,125.08L88.20,125.08L88.52,125.48L88.84,125.88L88.79,142.78L88.75,159.69L88.43,159.93C88.15,160.13 82.21,160.17 46.76,160.16C23.36,160.15 5.26,160.08 5.05,160.00ZM249.39,160.03C249.20,160.00 248.90,159.83 248.73,159.64L248.42,159.30L248.33,111.74L248.25,64.18L247.87,63.80L247.49,63.42L231.65,63.33L215.80,63.25L215.49,62.86L215.17,62.46L215.17,53.10C215.17,45.27 215.21,43.68 215.40,43.41L215.64,43.08L260.90,43.08L306.15,43.08L306.45,43.38L306.75,43.68L306.80,52.88C306.84,62.32 306.81,62.81 306.19,63.11C306.04,63.19 298.81,63.29 290.13,63.33L274.34,63.42L273.96,63.80L273.58,64.18L273.50,111.75L273.42,159.32L273.08,159.66L272.75,159.99L261.25,160.04C254.92,160.06 249.59,160.06 249.39,160.03ZM446.67,159.67L446.33,159.33L446.33,101.60L446.33,43.87L446.65,43.48L446.97,43.08L482.44,43.04C508.55,43.01 518.04,43.05 518.37,43.18C518.69,43.31 518.89,43.57 519.01,43.98C519.13,44.38 519.17,47.72 519.13,53.97L519.08,63.36L518.62,63.76L518.15,64.17L495.42,64.17C479.11,64.17 472.57,64.22 472.28,64.35C471.40,64.75 471.42,64.44 471.42,77.77L471.42,90.16L471.80,90.54L472.18,90.92L492.77,91.00L513.36,91.08L513.68,91.48L514.00,91.87L514.00,101.00L514.00,110.13L513.68,110.52L513.36,110.92L492.89,111.00C476.80,111.07 472.34,111.13 472.05,111.29C471.84,111.41 471.60,111.79 471.50,112.13C471.37,112.56 471.33,116.48 471.37,124.95L471.42,137.16L471.84,137.58L472.26,138.01L495.29,138.05L518.32,138.08L518.70,138.46L519.08,138.84L519.08,149.07L519.08,159.30L518.77,159.65L518.45,160.00L482.72,160.00L447.00,160.00L446.67,159.67ZM542.41,159.59L542.00,159.18L542.00,101.53L542.00,43.87L542.32,43.48L542.64,43.08L562.53,43.03C581.49,42.99 588.83,43.10 591.67,43.49C592.26,43.57 593.50,43.72 594.42,43.83C609.19,45.47 618.59,49.55 623.95,56.63C624.77,57.72 625.70,59.13 626.00,59.76C627.01,61.88 627.95,64.73 628.44,67.08L628.92,69.42L628.92,80.92L628.92,92.42L628.46,94.52C627.68,98.05 626.29,101.37 624.56,103.86C622.66,106.58 619.22,109.54 615.92,111.29C613.71,112.47 610.68,113.78 609.08,114.24C606.68,114.94 606.23,115.14 606.03,115.59C605.77,116.16 605.94,116.52 607.48,118.71C608.20,119.74 608.92,120.84 609.08,121.16C609.24,121.47 609.99,122.67 610.74,123.83C612.62,126.69 616.16,132.65 618.21,136.42C618.67,137.24 619.32,138.40 619.66,139.00C620.67,140.73 623.00,144.97 623.00,145.07C623.00,145.12 623.63,146.31 624.40,147.71C626.87,152.22 630.33,158.92 630.33,159.21C630.33,159.28 630.18,159.48 630.00,159.67L629.67,160.00L617.41,160.00C606.94,160.00 605.08,159.96 604.68,159.75C604.14,159.48 603.52,158.53 602.61,156.58C602.26,155.85 601.54,154.46 601.01,153.50C600.47,152.54 599.51,150.78 598.88,149.58C597.26,146.54 594.16,140.95 592.78,138.58C592.14,137.48 591.38,136.13 591.08,135.58C590.34,134.20 586.97,128.66 586.46,127.98C586.23,127.67 585.87,127.08 585.66,126.67C585.12,125.59 581.14,119.71 580.36,118.83L579.71,118.08L574.07,118.04C568.28,117.99 567.68,118.04 567.39,118.64C567.31,118.79 567.21,128.00 567.17,139.11L567.08,159.30L566.77,159.65L566.45,160.00L554.63,160.00L542.82,160.00L542.41,159.59ZM161.86,140.57C162.53,140.43 163.87,140.17 164.83,140.00C168.43,139.36 170.82,138.20 172.92,136.09C174.53,134.46 175.56,132.44 176.22,129.59L176.57,128.08L176.62,101.81L176.67,75.53L176.27,73.45C175.78,70.97 175.20,69.44 174.24,68.08C172.99,66.30 170.51,64.23 168.90,63.60C168.14,63.30 164.45,62.36 163.25,62.16C159.87,61.58 154.20,61.47 149.42,61.87C145.76,62.18 142.38,62.94 140.42,63.91C139.00,64.60 136.61,66.52 135.87,67.55C134.83,69.00 133.85,71.31 133.50,73.13L133.17,74.85L133.17,100.98C133.17,130.03 133.13,128.99 134.26,131.81C135.14,134.02 136.23,135.60 137.70,136.82C139.70,138.48 142.04,139.50 144.92,139.99C145.56,140.09 146.68,140.29 147.42,140.42C148.15,140.56 148.94,140.69 149.17,140.73C149.40,140.76 152.07,140.80 155.11,140.81C159.58,140.83 160.88,140.78 161.86,140.57ZM586.83,97.04C590.17,96.91 590.83,96.83 592.83,96.36C595.62,95.70 596.03,95.54 598.00,94.36C600.83,92.67 602.20,90.92 603.22,87.68L603.73,86.08L603.78,81.17L603.84,76.25L603.28,74.33C602.69,72.29 601.75,70.46 600.71,69.31C599.35,67.80 597.23,66.41 595.66,66.01C595.25,65.90 594.45,65.63 593.89,65.40C593.32,65.18 592.64,65.00 592.38,65.00C592.11,65.00 591.34,64.84 590.66,64.66C588.95,64.18 583.92,63.95 575.05,63.93L568.01,63.92L567.63,64.30L567.25,64.68L567.20,80.38C567.18,89.02 567.20,96.26 567.25,96.47C567.45,97.30 567.82,97.33 575.75,97.26C579.78,97.22 584.77,97.12 586.83,97.04Z"/><path fill="var(--logo-red,#D21135)" fill-rule="evenodd" d="M299.64,159.83C298.82,159.63 298.84,159.99 298.84,142.30L298.83,125.69L299.28,125.34L299.72,124.99L311.29,125.04L322.86,125.08L323.18,125.48L323.50,125.87L323.50,131.28C323.50,137.18 323.54,137.43 324.45,137.81C324.79,137.96 327.91,137.99 336.14,137.96L347.36,137.92L347.76,137.45L348.17,136.98L348.17,68.49L348.17,0.00L360.25,0.00L372.33,0.00L372.33,68.34C372.33,127.17 372.37,136.75 372.57,137.14C372.70,137.40 373.00,137.69 373.25,137.80C373.57,137.95 376.56,138.00 384.92,138.00C393.27,138.00 396.26,137.95 396.59,137.80C397.46,137.40 397.50,137.14 397.50,131.36L397.50,126.04L397.85,125.61L398.19,125.17L409.75,125.17L421.31,125.17L421.65,125.61L422.00,126.04L422.00,142.59L422.00,159.13L421.71,159.48L421.42,159.84L360.72,159.88C327.33,159.90 299.85,159.88 299.64,159.83ZM55.39,17.64C55.20,17.54 54.95,17.28 54.85,17.06C54.72,16.78 54.67,14.09 54.67,8.33L54.67,0.00L188.83,0.00L323.00,0.00L323.00,8.41L323.00,16.81L322.60,17.28L322.20,17.75L188.97,17.78C97.41,17.80 55.64,17.76 55.39,17.64ZM398.53,17.66C397.70,17.32 397.67,16.98 397.67,8.17L397.67,0.00L561.42,0.00L725.17,0.00L725.17,8.43L725.17,16.86L724.68,17.35L724.19,17.83L561.55,17.82C462.87,17.82 398.77,17.75 398.53,17.66Z"/></g></defs></svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="nav" id="nav" data-tone="dark" data-tone-default="light">
+  <div class="pill">
+    <a class="brand" href="index.html" aria-label="LOTTERS, zur Startseite"><svg class="logo" viewBox="4 0 722 162" aria-hidden="true"><use href="#lotters-wm"/></svg></a>
+    <nav class="nav-links" aria-label="Hauptnavigation"><a href="system.html">System</a><a href="belaege.html">Beläge</a><a href="musterbox.html" aria-current="page">Musterbox</a><a href="konfigurator.html">Konfigurator</a><a href="ablauf.html">Ablauf</a><a href="kontakt.html">Kontakt</a></nav>
+    <a class="btn nav-cta" href="konfigurator.html"><span class="t">Terrasse planen</span><span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="system.html">System</a><a href="belaege.html">Beläge</a><a href="musterbox.html">Musterbox</a><a href="konfigurator.html">Konfigurator</a><a href="ablauf.html">Ablauf</a><a href="kontakt.html">Kontakt</a>
+  <div class="menu-foot"><span>LOTTERS · Stockach am Bodensee</span><a href="tel:+4977718068325">07771 80 68 325</a></div>
+</div>
+
+<main id="inhalt">
+<section class="phero" data-nav="dark"><img class="bg" src="img/pages/musterbox.webp" alt="Nahaufnahme: eine WPC-Diele wird in das LOTTERS-Profil eingelegt" width="1280" height="720" fetchpriority="high" decoding="async"><div class="shade"></div><div class="wrap"><nav class="crumbs" aria-label="Sie sind hier"><a href="index.html">Start</a><i></i><span aria-current="page">Musterbox</span></nav><span class="eyebrow dark"><i></i>Musterbox</span><h1 class="h1">Erst fühlen. Dann entscheiden.</h1><p class="lead">Ein Belag sieht auf jedem Bildschirm anders aus. Darum schicken wir Ihnen bis zu vier Muster nach Hause, dazu ein Stück LOTTERS-Profil, damit Sie Nut, Feder und Rinne selbst in der Hand halten.</p><div class="actions"><a class="btn btn-light" href="#koffer">Muster wählen<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="btn btn-ghost" href="belaege.html">Alle Beläge<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div></div></section>
+<section class="band" id="koffer" data-nav="light" style="background:var(--surface-2)">
+  <div class="wrap muster">
+    <div class="muster-copy">
+      <span class="eyebrow"><i></i>Ihr Koffer</span>
+      <h2 class="h2">Tippen Sie auf die Muster, die Sie sehen möchten.</h2>
+      <p class="lead">Bis zu vier Beläge aus neun Farbtönen. Ein Stück LOTTERS-Profil liegt immer bei. Der Versand ist kostenlos.</p>
+      <div>
+        <div class="tray" id="tray" aria-label="Ihre Musterbox"></div>
+        <p class="tray-note" id="trayNote" aria-live="polite">Tippen Sie auf ein Muster im Koffer.</p>
+      </div>
+      <div><a class="btn btn-dark" id="boxCta" href="#anfrage" aria-disabled="true">Musterbox anfordern<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+    </div>
+    <div class="case">
+      <img class="case-img" src="img/koffer.webp" alt="Aufgeklappter LOTTERS-Musterkoffer mit neun Belagmustern und einem Stück Profil im Schaumstoffeinsatz" width="1400" height="1683" loading="lazy" decoding="async">
+      <div class="case-in" id="caseGrid" role="group" aria-label="Musterkoffer"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-nav="light">
+  <div class="wrap">
+    <div class="sec-head"><div class="stack"><span class="eyebrow"><i></i>So läuft es</span><h2 class="h2">Drei Schritte bis zum Muster auf Ihrem Tisch.</h2></div></div>
+    <div class="facts" data-stagger style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="bezel"><div class="core fact"><b>01</b><span><strong style="color:var(--ink);display:block;margin-bottom:4px">Auswählen</strong>Tippen Sie oben im Koffer auf bis zu vier Beläge und senden Sie die Anfrage ab.</span></div></div>
+      <div class="bezel"><div class="core fact"><b>02</b><span><strong style="color:var(--ink);display:block;margin-bottom:4px">Versand</strong>Wir packen die Muster und ein Stück Profil ein. Die Box geht in der Regel innerhalb weniger Werktage raus.</span></div></div>
+      <div class="bezel"><div class="core fact"><b>03</b><span><strong style="color:var(--ink);display:block;margin-bottom:4px">Anfassen</strong>Legen Sie die Muster an Ihre Hauswand, in die Sonne, in den Schatten. Dann wissen Sie, was passt.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="anfrage" data-nav="light" style="padding-top:0">
+  <div class="wrap two mid">
+    <div class="rv" style="display:grid;gap:22px;align-content:start"><span class="eyebrow"><i></i>Anfrage</span><h2 class="h2">Wohin dürfen wir die Box schicken?</h2>
+      <p class="lead">Ihre Auswahl steht rechts in der Liste. Nach dem Absenden bekommen Sie eine Bestätigung, LOTTERS meldet sich mit dem Versandtermin.</p>
+      <div class="prose"><p>Sie möchten die Muster lieber vor Ort sehen? In der Ausstellung in Stockach liegen alle neun Beläge und das komplette System bereit. <a href="kontakt.html" style="text-decoration:underline;text-underline-offset:3px;color:var(--ink)">Zu den Öffnungszeiten.</a></p></div></div>
+    <div class="bezel rv"><div class="core form-card">
+      <div class="sheet-list" id="sheetList"><div><span>Noch keine Muster gewählt</span><span><a href="#koffer" style="text-decoration:underline">Zum Koffer</a></span></div></div>
+      <form class="form" id="boxForm" data-form novalidate>
+        <label>Vorname<input type="text" name="vorname" autocomplete="given-name" required></label>
+        <label>Nachname<input type="text" name="name" autocomplete="family-name" required></label>
+        <label class="full">Straße und Hausnummer<input type="text" name="strasse" autocomplete="street-address" required></label>
+        <label>PLZ<input type="text" name="plz" inputmode="numeric" autocomplete="postal-code" required></label>
+        <label>Ort<input type="text" name="ort" autocomplete="address-level2" required></label>
+        <label>E-Mail<input type="email" name="email" autocomplete="email" required></label>
+        <label>Telefon <span class="opt-l">(optional)</span><input type="tel" name="tel" autocomplete="tel"></label>
+        <label class="full">Nachricht <span class="opt-l">(optional)</span><textarea name="note" rows="3" placeholder="Zum Beispiel: Terrasse nach Süden, etwa 25 m², bestehende Betonplatte"></textarea></label>
+        <label class="chk full"><input type="checkbox" name="ds" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzhinweise</a> gelesen.</span></label>
+        <span class="err full" aria-live="polite"></span>
+        <div class="full"><button class="btn btn-dark" type="submit" style="width:100%;justify-content:space-between">Musterbox anfordern<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
+      </form>
+      <div class="done" hidden>
+        <span class="ok"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 11.5l4 4 8-9"/></svg></span>
+        <h3 class="h3">Danke.</h3>
+        <p style="color:var(--ink-2)">Ihre Musterbox ist angefragt. LOTTERS meldet sich mit dem Versandtermin.</p>
+      </div>
+    </div></div>
+  </div>
+</section>
+<section class="band tight" data-nav="light"><div class="wrap"><div class="cta-band rv"><div><h2 class="h2">Die Muster passen? Dann planen wir die Fläche.</h2><p>Im Konfigurator sehen Sie jeden Belag an einem Haus, bei Tag und am Abend, mit Maßen und Stückliste.</p></div><div class="acts"><a class="btn btn-light" href="konfigurator.html">Terrasse planen<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="btn btn-ghost" href="system.html">Das System verstehen<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div></div></div></section>
+</main>
+
+<footer class="foot" data-nav="dark">
+  <div class="wrap foot-grid">
+    <div class="fg"><span class="fg-h">LOTTERS</span><a href="system.html">Das System</a><a href="belaege.html">Beläge</a><a href="musterbox.html">Musterbox</a><a href="konfigurator.html">Konfigurator</a><a href="ablauf.html">Ablauf</a></div>
+    <div class="fg"><span class="fg-h">Kontakt</span><a href="tel:+4977718068325">07771 80 68 325</a><a href="mailto:info@emb-bodensee.de">info@emb-bodensee.de</a><span>Radolfzeller Str. 3a<br>78333 Stockach</span></div>
+    <div class="fg"><span class="fg-h">Rechtliches</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+  </div>
+  <div class="wrap foot-row"><span>© EMB-Bodensee GmbH · LOTTERS Terrassensysteme</span><span>Stockach am Bodensee</span></div>
+  <svg class="mark" viewBox="4 0 722 162" aria-hidden="true"><use href="#lotters-wm"/></svg>
+</footer>
+<div class="toast glass-l" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', function(){
+  var COVERS = {"wa":"WPC Anthrazit","wl":"WPC Silbergrau","wg":"WPC Steingrau","wt":"WPC Teak","ws":"WPC Sand","sh":"Stein Hellgrau","sz":"Stein Zement","sb":"Stein Basalt","st":"Stein Travertin"};
+  var SHORT = {"wa":"Anthrazit","wl":"Silbergrau","wg":"Steingrau","wt":"Teak","ws":"Sand","sh":"Hellgrau","sz":"Zement","sb":"Basalt","st":"Travertin"};
+  var ORDER = ['wa','wl','wg','wt','ws','sh','sz','sb','st'];
+  var HOTSPOTS = {"wa":[23.21,46.14,13.72,9.64],"wl":[38.65,46.14,13.3,9.64],"wg":[53.67,46.14,13.72,9.64],"wt":[22.18,55.65,14.36,10.37],"ws":[38.34,55.65,13.92,10.37],"sh":[54.04,56.3,14.26,9.72],"sz":[21.16,66.69,14.98,10.56],"sb":[38.03,66.69,14.54,10.56],"st":[54.45,66.69,14.98,10.56],"profil":[24.49,76.27,41.61,4.91]};
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var ic = { plus: '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>', x: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>', ck: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg>' };
+  var box = [], MAX = 4, grid = $('#caseGrid'), tray = $('#tray'), url = function(id){ return 'img/muster/' + id + '.webp'; };
+  ORDER.forEach(function(id, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'smp'; b.dataset.id = id; b.setAttribute('aria-pressed', 'false');
+    var h = HOTSPOTS[id]; b.style.cssText = 'left:' + h[0] + '%;top:' + h[1] + '%;width:' + h[2] + '%;height:' + h[3] + '%';
+    b.setAttribute('aria-label', 'Muster ' + String(i + 1).padStart(2, '0') + ', ' + COVERS[id]);
+    b.innerHTML = '<span class="tg" aria-hidden="true"><span class="mono">' + String(i + 1).padStart(2, '0') + '</span><b class="full">' + COVERS[id] + '</b><b class="short">' + SHORT[id] + '</b></span><span class="ck">' + ic.ck + '</span>';
+    b.addEventListener('click', function(){ toggle(id); }); grid.appendChild(b);
+  });
+  (function(){ var h = HOTSPOTS.profil, p = document.createElement('div'); p.className = 'case-profil'; p.style.cssText = 'left:' + h[0] + '%;top:' + h[1] + '%;width:' + h[2] + '%;height:' + h[3] + '%'; p.innerHTML = '<span class="tg">LOTTERS-Profil<small>liegt immer bei</small></span>'; grid.appendChild(p); })();
+  function render(){
+    tray.innerHTML = '';
+    var alu = document.createElement('div'); alu.className = 'slot alu'; alu.innerHTML = '<span>PROFIL</span>'; alu.setAttribute('aria-label', 'Stück LOTTERS-Profil, immer dabei'); tray.appendChild(alu);
+    for (var i = 0; i < MAX; i++) { (function(i){ var id = box[i], s = document.createElement('div'); s.className = 'slot' + (id ? ' filled' : ''); s.dataset.slot = i;
+      if (id) { s.innerHTML = '<span class="fill" style="background-image:url(' + url(id) + ')"></span><button class="rm" type="button" aria-label="' + COVERS[id] + ' entfernen">' + ic.x + '</button>'; $('.rm', s).addEventListener('click', function(){ toggle(id); }); }
+      else s.innerHTML = ic.plus; tray.appendChild(s); })(i); }
+    $$('.smp', grid).forEach(function(b){ b.setAttribute('aria-pressed', box.indexOf(b.dataset.id) >= 0 ? 'true' : 'false'); });
+    var cta = $('#boxCta'); cta.setAttribute('aria-disabled', box.length ? 'false' : 'true'); cta.style.opacity = box.length ? '' : '.38'; cta.style.pointerEvents = box.length ? '' : 'none';
+    $('#trayNote').textContent = box.length ? box.length + ' von ' + MAX + ' Belägen gewählt, dazu ein Stück Profil.' : 'Tippen Sie auf ein Muster im Koffer.';
+    var list = $('#sheetList'); list.innerHTML = box.length ? box.map(function(id){ return '<div><span>Muster ' + String(ORDER.indexOf(id) + 1).padStart(2, '0') + '</span><span>' + COVERS[id] + '</span></div>'; }).join('') + '<div><span>Immer dabei</span><span>Stück LOTTERS-Profil</span></div>' : '<div><span>Noch keine Muster gewählt</span><span><a href="#koffer" style="text-decoration:underline">Zum Koffer</a></span></div>';
+  }
+  function fly(from, to, u, back){
+    if (RM || !window.gsap || !from || !to) return Promise.resolve();
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), f = document.createElement('div'); f.className = 'flyer'; f.style.backgroundImage = 'url(' + u + ')';
+    f.style.width = a.width + 'px'; f.style.height = a.height + 'px'; f.style.transform = 'translate(' + a.left + 'px,' + a.top + 'px)'; document.body.appendChild(f);
+    return new Promise(function(res){ gsap.timeline({ onComplete: function(){ f.remove(); res(); } })
+      .to(f, { x: b.left, duration: .75, ease: 'power3.inOut' }, 0).to(f, { y: b.top, duration: .75, ease: back ? 'power2.out' : 'back.in(1.1)' }, 0)
+      .to(f, { width: b.width, height: b.height, rotation: back ? 0 : -6, duration: .75, ease: 'power3.inOut' }, 0); });
+  }
+  function toggle(id){
+    var el = $('.smp[data-id="' + id + '"]'), i = box.indexOf(id);
+    if (i >= 0) { var slot = $('.slot[data-slot="' + i + '"]', tray); box.splice(i, 1); render(); fly(slot, el, url(id), true); return; }
+    if (box.length >= MAX) { $('#trayNote').textContent = 'Die Box ist voll. Entfernen Sie zuerst ein Muster.'; if (!RM && window.gsap) gsap.fromTo(tray, { x: -6 }, { x: 0, duration: .5, ease: 'elastic.out(1,0.35)' }); return; }
+    var target = $('.slot[data-slot="' + box.length + '"]', tray); box.push(id);
+    $$('.smp', grid).forEach(function(b){ b.setAttribute('aria-pressed', box.indexOf(b.dataset.id) >= 0 ? 'true' : 'false'); });
+    fly(el, target, url(id)).then(function(){ render(); if (!RM && window.gsap) gsap.fromTo('.slot[data-slot="' + box.indexOf(id) + '"]', { scale: .86 }, { scale: 1, duration: .6, ease: 'back.out(2)' }); });
+  }
+  render();
+  // Muster nacheinander einlegen, wenn der Koffer ins Bild kommt
+  if (!RM && window.gsap && 'IntersectionObserver' in window) {
+    gsap.set('.smp', { y: 22, opacity: 0, transition: 'none' });
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); gsap.to('.smp', { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: { each: .055, grid: [3, 3], from: 'start' }, clearProps: 'transform,opacity,transition' }); } }, { rootMargin: '0px 0px -16% 0px' });
+    io.observe($('.case'));
+  }
+  $('#boxForm').addEventListener('submit', function(e){ if (!box.length) { e.preventDefault(); e.stopImmediatePropagation(); $('.err', this).textContent = 'Bitte wählen Sie zuerst oben im Koffer mindestens ein Muster.'; } }, true);
+});
+</script>
+</body>
+</html>

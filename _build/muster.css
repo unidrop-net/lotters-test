@@ -1,0 +1,45 @@
+/* MUSTERBOX */
+.muster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
+.muster-copy{display:grid;gap:24px;align-content:center}
+.tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+.slot{position:relative;aspect-ratio:1;border-radius:14px;border:1.5px dashed rgba(19,20,22,.18);display:grid;place-items:center;color:var(--ink-3);overflow:hidden;transition:border-color .3s}
+.slot svg{width:18px;height:18px}
+.slot.filled{border:0;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.slot .fill{position:absolute;inset:0;background-size:cover;background-position:center}
+.slot .rm{position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.slot .rm svg{width:12px;height:12px}
+.slot.alu{border:0;background:linear-gradient(135deg,#eef0f2 0%,#b9bec4 45%,#e2e5e8 60%,#9aa0a7 100%);color:var(--ink)}
+.slot.alu span{position:absolute;left:8px;bottom:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:#2a2d31}
+.tray-note{font-size:14px;color:var(--ink-3);min-height:22px}
+/* Der Koffer ist ein Render; die Muster sind Klickflächen über dem Bild */
+.case{position:relative;margin:0 auto;max-width:720px}
+.case-img{display:block;width:100%;height:auto}
+.case-in{position:absolute;inset:0}
+.smp{position:absolute;border-radius:4px;transition:box-shadow .5s var(--ease);z-index:1}
+.smp:hover,.smp[aria-pressed="true"]{z-index:2}
+.smp::before{content:"";position:absolute;inset:0;border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,0);transition:box-shadow .4s var(--ease)}
+.smp:hover::before{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.smp:active .tg{transform:scale(.96)}
+.smp .tg{position:absolute;left:-5px;bottom:-9px;background:#fff;color:var(--ink);border-radius:4px;padding:7px 6px 4px;display:flex;gap:5px;align-items:baseline;text-align:left;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);transform-origin:50% 0;animation:sway 6s ease-in-out infinite;transition:transform .5s var(--ease),box-shadow .5s var(--ease);white-space:nowrap}
+.smp:nth-child(2n) .tg{animation-delay:-2s}
+.smp:nth-child(3n) .tg{animation-delay:-3.6s}
+.smp .tg::before{content:"";position:absolute;top:2px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#cfcfcb}
+.smp .tg .mono{font-size:8px;color:var(--accent)}
+.smp .tg b{font-size:10px;font-weight:600;line-height:1.1}
+.smp:hover .tg{transform:translateY(-3px)}
+.smp[aria-pressed="true"]::before{box-shadow:0 0 0 2.5px var(--accent)}
+.smp[aria-pressed="true"] .tg{box-shadow:0 0 0 1.5px var(--accent),0 10px 20px -8px rgba(0,0,0,.6)}
+.smp .ck{position:absolute;right:5px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .5s var(--ease);box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
+.smp .ck svg{width:12px;height:12px}
+.smp[aria-pressed="true"] .ck{opacity:1;transform:scale(1)}
+.smp:focus-visible{outline:none}
+.smp:focus-visible::before{box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--accent)}
+.case-profil{position:absolute;pointer-events:none}
+.case-profil .tg{position:absolute;left:-5px;bottom:-10px;background:#fff;color:var(--ink);border-radius:4px;padding:7px 6px 4px;font-size:10px;font-weight:600;line-height:1.1;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);white-space:nowrap}
+.case-profil .tg::before{content:"";position:absolute;top:2px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#cfcfcb}
+.case-profil .tg small{display:block;font-family:var(--mono);font-size:8px;font-weight:400;color:var(--ink-3)}
+.flyer{position:fixed;left:0;top:0;z-index:70;border-radius:10px;background-size:cover;background-position:center;pointer-events:none;box-shadow:0 20px 40px -12px rgba(0,0,0,.5)}
+@media (max-width:980px){.muster{grid-template-columns:1fr}.case{margin-top:24px}}
+
+.smp .tg b.short{display:none}
+@media (max-width:600px){.smp .tg{left:-2px;right:-2px;bottom:-6px;padding:6px 3px 3px;gap:3px;justify-content:center;white-space:normal}.smp .tg b{font-size:8px;letter-spacing:-.01em}.smp .tg b.full{display:none}.smp .tg b.short{display:inline}.smp .tg .mono{font-size:6.5px}.smp .ck{width:16px;height:16px;right:3px;top:8px}.smp .ck svg{width:10px;height:10px}.case-profil .tg{font-size:8px;padding:5px 4px 3px;left:0;bottom:-8px}.case-profil .tg small{font-size:6.5px}}

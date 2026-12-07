@@ -777,8 +777,8 @@ const stangen = (len, unit = 6) => Math.max(1, Math.ceil(len * 1.05 / unit));
 const fussTyp = h => h <= 8 ? 'Stellfuß S, 4–8 cm' : h <= 14 ? 'Stellfuß M, 8–14 cm' : 'Stellfuß L, 14–22 cm';
 
 /* ---------------- Kameras und Plates (aus Blender exportiert) ---------------- */
-const META = {"FW":1920,"FH":1200,"sensor":36,"zWpc":0.25,"zStein":0.294,"sunDay":[-0.3837975561618805,0.7431448101997375,0.5481197237968445],"cams":{"ueber":{"pos":[-9.4,5.4,15.2],"tgt":[0.4,0.2,2.6],"lens":32},"auge":{"pos":[-7.2,1.7,13.5],"tgt":[0.6,0.9,2.2],"lens":34},"innen":{"pos":[-1.5,1.6,0.75],"tgt":[0.9,-0.2,9.0],"lens":24},"seite":{"pos":[12.8,3.8,8.6],"tgt":[0.4,0.3,2.8],"lens":36}}};
-const PLATE_V = '2';  // bei neuen Bildern hochzählen, damit kein Browser alte (oder fehlende) Bilder aus dem Cache nimmt
+const META = {"FW":1920,"FH":1200,"sensor":36,"zWpc":0.25,"zStein":0.294,"sunDay":[-0.3837975561618805,0.7431448101997375,0.5481197237968445],"cams":{"ueber":{"pos":[-9.4,5.4,15.2],"tgt":[0.4,0.2,2.6],"lens":32},"auge":{"pos":[-7.2,1.7,13.5],"tgt":[0.6,0.9,2.2],"lens":34},"innen":{"pos":[-1.5,1.6,0.75],"tgt":[0.9,-0.2,9.0],"lens":24},"seite":{"pos":[-13.4,3.6,7.4],"tgt":[-0.2,0.3,2.6],"lens":36}}};
+const PLATE_V = '3';  // bei neuen Bildern hochzählen, damit kein Browser alte (oder fehlende) Bilder aus dem Cache nimmt
 const PLATE = (cam, v, n) => `img/cfg/${cam}_${v}_${n ? 'n' : 'd'}.webp?v=${PLATE_V}`;
 
 /* ---------------- Mengen und Geometrie ---------------- */

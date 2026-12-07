@@ -96,8 +96,8 @@ def page(slug, title, desc, body, extra_head='', extra_js='', tone='dark', ld=No
   <svg class="mark" viewBox="4 0 722 162" aria-hidden="true"><use href="#lotters-wm"/></svg>
 </footer>
 <div class="toast glass-l" id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/site.js" defer></script>
 {extra_js}
 </body>

@@ -11,9 +11,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0E13'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h18' stroke='%23F3F2EE' stroke-width='2.4'/%3E%3C/svg%3E">
 <title>LOTTERS Bodensystem</title>
 <meta name="description" content="LOTTERS Bodensystem aus Stockach am Bodensee: patentiertes Aluminium-Terrassensystem mit integrierter Wasserableitung für WPC-Dielen und Feinsteinzeug. Terrasse online planen, Stückliste live sehen, Aufmaß anfragen.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"LOTTERS Terrassensysteme · EMB-Bodensee GmbH","description":"Patentiertes Aluminium-Terrassensystem mit integrierter Wasserableitung für WPC-Dielen und Feinsteinzeug-Platten.","address":{"@type":"PostalAddress","streetAddress":"Radolfzeller Str. 3a","postalCode":"78333","addressLocality":"Stockach","addressCountry":"DE"},"telephone":"+49 7771 8068325","email":"info@emb-bodensee.de","url":"https://www.lotters-terrassen.de"}
 </script>
@@ -145,6 +144,7 @@ p{margin:0}
 .menu{position:fixed;inset:0;z-index:45;background:rgba(11,14,19,.86);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);color:var(--on-night);padding:calc(env(safe-area-inset-top,0px) + 110px) var(--gr) 40px var(--gl);display:flex;flex-direction:column;gap:6px}
 .menu a{font-size:2.4rem;letter-spacing:-.04em;font-weight:550;padding:6px 0;display:block}
 .menu .menu-foot{margin-top:auto;color:var(--on-night-2);font-size:15px;display:grid;gap:4px}
+@media (max-width:1120px){.nav-box .lbl-t{display:none}}
 @media (max-width:980px){
   .nav-links,.nav-box .lbl-t{display:none}
   .burger{display:block}
@@ -517,11 +517,12 @@ html.is-loading,html.is-loading body{overflow:hidden}
       <svg class="logo" viewBox="4 0 722 162" aria-hidden="true"><use href="#lotters-wm"/></svg>
     </a>
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="#system">System</a>
-      <a href="#belaege">Beläge</a>
-      <a href="#muster">Musterbox</a>
+      <a href="system.html">System</a>
+      <a href="belaege.html">Beläge</a>
+      <a href="musterbox.html">Musterbox</a>
       <a href="konfigurator.html">Konfigurator</a>
-      <a href="#kontakt">Kontakt</a>
+      <a href="ablauf.html">Ablauf</a>
+      <a href="kontakt.html">Kontakt</a>
     </nav>
     <button class="nav-box" id="navBox" type="button" aria-label="Zur Musterbox, 0 Beläge gewählt"><span class="lbl-t">Musterbox</span><span class="count" id="navCount">0</span></button>
     <a class="btn nav-cta" href="konfigurator.html"><span class="t">Terrasse planen</span><span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
@@ -529,11 +530,12 @@ html.is-loading,html.is-loading body{overflow:hidden}
   </div>
 </header>
 <div class="menu" id="menu" hidden>
-  <a href="#system">System</a>
-  <a href="#belaege">Beläge</a>
-  <a href="#muster">Musterbox</a>
+  <a href="system.html">System</a>
+  <a href="belaege.html">Beläge</a>
+  <a href="musterbox.html">Musterbox</a>
   <a href="konfigurator.html">Konfigurator</a>
-  <a href="#kontakt">Kontakt</a>
+  <a href="ablauf.html">Ablauf</a>
+  <a href="kontakt.html">Kontakt</a>
   <div class="menu-foot"><span>LOTTERS · Stockach am Bodensee</span><span>07771 80 68 325</span></div>
 </div>
 
@@ -645,7 +647,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
         <div class="b-pad">
           <h3 class="h3">Aus der Schlosserei auf Ihre Terrasse</h3>
           <p>LOTTERS ist auf echten Baustellen entstanden, nicht am Reißbrett. Beratung, Aufmaß und Montage kommen aus einer Hand.</p>
-          <a class="btn-quiet" href="#ablauf">So läuft es ab</a>
+          <a class="btn-quiet" href="ablauf.html">So läuft es ab</a>
         </div>
       </div></article>
     </div>
@@ -757,7 +759,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
 <footer class="foot" data-nav="dark">
   <div class="wrap foot-row">
     <span>© EMB-Bodensee GmbH · LOTTERS Terrassensysteme</span>
-    <nav aria-label="Rechtliches"><a href="#kontakt">Impressum</a><a href="#kontakt">Datenschutz</a><a href="#kontakt">AGB</a></nav>
+    <nav aria-label="Rechtliches"><a href="system.html">System</a><a href="ablauf.html">Ablauf</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
   <svg class="mark" viewBox="4 0 722 162" aria-hidden="true"><use href="#lotters-wm"/></svg>
 </footer>
@@ -787,8 +789,8 @@ html.is-loading,html.is-loading body{overflow:hidden}
 </div>
 <div class="toast glass-l" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script>
 /* Preloader: echter Fortschritt (Schriften, Seite, erstes 3D-Bild), mindestens 2,2 s Markenmoment */
 (function () {

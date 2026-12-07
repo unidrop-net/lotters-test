@@ -372,3 +372,5 @@ svg.mark{display:block;width:100%;height:auto;box-sizing:border-box;padding-top:
 .on-night .tbl td{color:var(--on-night)}
 .on-night .tbl th,.on-night .tbl td{border-color:var(--night-line)}
 .phero .eyebrow{background:rgba(255,255,255,.14);color:var(--on-night)}
+.on-night .fact b{color:var(--on-night)}.on-night .fact b small,.on-night .fact span{color:var(--on-night-2)}
+.btn-quiet{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:550;font-size:15px;color:var(--ink);border-bottom:1px solid currentColor;border-radius:0;padding:0 2px;width:max-content}

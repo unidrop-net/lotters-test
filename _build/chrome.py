@@ -73,7 +73,7 @@ def page(slug, title, desc, body, extra_head='', extra_js='', tone='dark', ld=No
   <div class="pill">
     <a class="brand" href="index.html" aria-label="LOTTERS, zur Startseite"><svg class="logo" viewBox="4 0 722 162" aria-hidden="true"><use href="#lotters-wm"/></svg></a>
     <nav class="nav-links" aria-label="Hauptnavigation">{links}</nav>
-    <a class="btn nav-cta" href="konfigurator.html"><span class="t">Terrasse planen</span><span class="ico">{ARROW}</span></a>
+    <a class="btn nav-cta" href="konfigurator.html" aria-label="Terrasse planen"><span class="t">Terrasse planen</span><span class="ico">{ARROW}</span></a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span><span></span></button>
   </div>
 </header>
